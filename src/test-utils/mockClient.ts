@@ -778,6 +778,12 @@ export function createMockSupabase() {
       async signInWithOtp({ phone }: any) {
         return { data: {}, error: null };
       },
+      async signInWithOAuth({ provider }: any) {
+        return {
+          data: { url: '', provider },
+          error: new Error(`${provider} OAuth is disabled in offline mock mode. Set EXPO_PUBLIC_DEMO_MODE=false to use live Supabase.`),
+        };
+      },
       async verifyOtp(params: any) {
         if (params?.type === 'sms' && params?.token === '123456') {
           const found = AUTH_USERS.find((x) => x.email === 'demo@khidmat.app')!;

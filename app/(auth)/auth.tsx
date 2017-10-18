@@ -843,32 +843,28 @@ export default function AuthScreen() {
                 <View className="h-px flex-1 bg-gray-200" />
               </View>
 
-              <View className="flex-row gap-3">
-                <View className="flex-1">
-                  <GoogleButton
-                    testID="auth-google-button"
-                    onPress={() => handleOAuthSignIn('google')}
-                    label="Google"
-                    loading={loading}
-                  />
-                </View>
-                <View className="flex-1">
-                  <Pressable
-                    testID="auth-facebook-button"
-                    onPress={() => handleOAuthSignIn('facebook')}
-                    disabled={loading}
-                    accessibilityRole="button"
-                    accessibilityLabel="Facebook"
-                    className={`min-h-[50px] w-full flex-row items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-3 shadow-xs ${
-                      loading ? 'opacity-50' : 'active:opacity-80'
-                    }`}
-                  >
-                    <View className="h-5 w-5 items-center justify-center rounded-full bg-[#1877F2]">
-                      <Text className="text-xs font-extrabold text-white">f</Text>
-                    </View>
-                    <Text className="text-sm font-semibold text-gray-800">Facebook</Text>
-                  </Pressable>
-                </View>
+              <View className="gap-2.5">
+                <GoogleButton
+                  testID="auth-google-button"
+                  onPress={() => handleOAuthSignIn('google')}
+                  label="Sign in with Google"
+                  loading={loading}
+                />
+                <Pressable
+                  testID="auth-facebook-button"
+                  onPress={() => handleOAuthSignIn('facebook')}
+                  disabled={loading}
+                  accessibilityRole="button"
+                  accessibilityLabel="Sign in with Facebook"
+                  className={`min-h-[50px] w-full flex-row items-center justify-center gap-2.5 rounded-xl border border-border bg-white px-4 py-3 shadow-xs ${
+                    loading ? 'opacity-50' : 'active:opacity-80'
+                  }`}
+                >
+                  <View className="h-5 w-5 items-center justify-center rounded-full bg-[#1877F2]">
+                    <Text className="text-xs font-extrabold text-white">f</Text>
+                  </View>
+                  <Text className="text-sm font-semibold text-gray-800">Sign in with Facebook</Text>
+                </Pressable>
               </View>
 
               {showDemoLogin && (
