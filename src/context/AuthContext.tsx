@@ -38,6 +38,7 @@ interface AuthContextType {
   sendPhoneOtp: (phone: string) => Promise<void>;
   verifyPhoneOtp: (phone: string, token: string) => Promise<any>;
   signInWithGoogle: () => Promise<any>;
+  signInWithFacebook: () => Promise<any>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -200,12 +201,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (error) throw error;
   };
 
-  const PHONE_AUTH_ENABLED = process.env.EXPO_PUBLIC_PHONE_AUTH_ENABLED === 'true';
-
   const sendPhoneOtp = async (phone: string) => {
-    if (!PHONE_AUTH_ENABLED) {
-      throw new Error('Phone sign-in is not enabled yet. Please use email.');
-    }
     throttleAuth();
     const { error } = await supabase.auth.signInWithOtp({ phone });
     if (error) throw error;
@@ -218,11 +214,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return data;
   };
 
-  const signInWithGoogle = async () => {
+  const signInWithOAuthProvider = async (provider: 'google' | 'facebook') => {
     throttleAuth();
-    if (DEMO_MODE) {
-      return signIn('demo@khidmat.app', '123456');
-    }
+    const label = provider === 'google' ? 'Google' : 'Facebook';
 
     const redirectTo =
       Platform.OS === 'web'
@@ -235,7 +229,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           });
 
     const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
+      provider,
       options: {
         redirectTo,
         skipBrowserRedirect: Platform.OS !== 'web',
@@ -256,7 +250,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const parsed = parseAuthRedirectUrl(result.url);
 
       if (parsed.type === 'error') {
-        throw new Error(parsed.errorDescription || parsed.error || 'Google authentication failed');
+        throw new Error(parsed.errorDescription || parsed.error || `${label} authentication failed`);
       }
 
       if (parsed.type === 'code' && parsed.code) {
@@ -280,6 +274,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     return null;
   };
+
+  const signInWithGoogle = () => signInWithOAuthProvider('google');
+  const signInWithFacebook = () => signInWithOAuthProvider('facebook');
 
   const PROVIDER_FIELD_MAP: Record<string, string> = {
     category: 'category',
@@ -351,6 +348,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         sendPhoneOtp,
         verifyPhoneOtp,
         signInWithGoogle,
+        signInWithFacebook,
       }}
     >
       {children}
