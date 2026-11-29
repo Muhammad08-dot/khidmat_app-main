@@ -596,69 +596,42 @@ const localSiteAgentFallback = (question: string): string => {
  * @param {string} question - The user's query or message.
  * @returns {Promise<string>} The AI's friendly, contextual response.
  */
-export const askSiteAgent = async (question: string): Promise<string> => {
-  // Demo mode: local knowledge-base answers only, never call the agent-server.
-  if (DEMO_MODE) return localSiteAgentFallback(question);
-
+export const askSiteAgent = async (question: string, userName?: string): Promise<string> => {
   try {
-    const serverUrl = getEnv('EXPO_PUBLIC_AGENT_SERVER_URL') || 'http://localhost:8787';
-    const response = await fetch(`${serverUrl}/api/gemini/generateContent`, {
+    let serverUrl = getEnv('EXPO_PUBLIC_AGENT_SERVER_URL') || 'http://localhost:8787';
+    // On a physical device via Expo Go, resolve localhost to the Metro host LAN IP if available
+    if (serverUrl.includes('localhost')) {
+      try {
+        const Constants = require('expo-constants').default;
+        const hostUri: string | undefined = Constants?.expoConfig?.hostUri;
+        const host = hostUri?.split(':')[0];
+        if (host) serverUrl = serverUrl.replace('localhost', host);
+      } catch {
+        // Keep default serverUrl
+      }
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const response = await fetch(`${serverUrl}/api/assistant`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'gemini-2.0-flash',
-        contents: [
-          {
-            parts: [
-              {
-                text: `You are the Support Chatbot Agent for "Khidmat", an on-demand home services marketplace in Pakistan.
-Your sole task is to provide information based strictly on the content of the Khidmat platform.
-
-Khidmat Context:
-- Khidmat is an on-demand platform matching customers with 21 categories of local workers in Pakistan (e.g. Electrician, Plumber, AC Technician, Videographer, DJ, Caterer, etc.).
-- Payments are currently Cash on Delivery (COD).
-- Features include: AI-powered intent parsing (describe your problem to find the right worker), speech-to-text search, automatic travel fee calculations based on distance (Rs 100 base + Rs 20/km), AI price estimation, and real-time chat between customer and provider.
-- Providers can toggle themselves ONLINE or OFFLINE. Customers can review providers, affecting their tier (Bronze, Silver, Gold, Platinum).
-
-Strict Platform & Supervision Rules:
-1. ONLY answer questions directly related to Khidmat's features, services, policies, and usage.
-2. If the user's question is off-topic (e.g., general knowledge, math, coding, translation, writing poems, creative writing, or non-Khidmat advice), you MUST politely decline and inform them that you are restricted to providing information only about Khidmat.
-3. Do NOT mention or offer features/services that Khidmat does not support (e.g., credit card payment, bank transfer, online payment, tutoring, healthcare).
-4. Be concise, friendly, and helpful.
-5. Communicate in the exact same language or script (e.g., English, Roman Urdu, or Urdu) that the user used.
-
-User Question: "${question}"`,
-              },
-            ],
-          },
-        ],
-      }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, userName }),
+      signal: controller.signal,
     });
+    clearTimeout(timer);
 
-    if (response.status === 429) {
-      console.warn(
-        '[Gemini] Rate limited (429) on askSiteAgent. Falling back to local knowledge base.'
-      );
+    if (!response.ok) {
       return localSiteAgentFallback(question);
     }
 
-    if (!response.ok) {
-      throw new Error(`Gemini API returned status ${response.status}`);
-    }
-
     const result = await response.json();
-    const responseText = result.candidates?.[0]?.content?.parts?.[0]?.text;
-
-    if (!responseText) {
-      throw new Error('Empty response from Gemini API');
+    const reply = result?.reply;
+    if (!reply || typeof reply !== 'string') {
+      return localSiteAgentFallback(question);
     }
-
-    return responseText.trim();
-  } catch (error) {
-    void captureError(error instanceof Error ? error : new Error(String(error)));
-    console.warn('[Gemini] Site Agent call failed. Error:', error);
+    return reply.trim();
+  } catch {
     return localSiteAgentFallback(question);
   }
 };

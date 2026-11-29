@@ -78,7 +78,7 @@ export const SiteAgentWidget: React.FC<SiteAgentWidgetProps> = ({
     setMessages((prev) => [...prev, { role: 'user', text }]);
     setIsTyping(true);
     try {
-      const reply = await askSiteAgent(text);
+      const reply = await askSiteAgent(text, firstName);
       setMessages((prev) => [...prev, { role: 'agent', text: reply }]);
     } catch {
       setMessages((prev) => [
