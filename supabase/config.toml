@@ -22,14 +22,13 @@ max_client_conn = 100
 
 [realtime]
 enabled = true
-ip_version = "v4"
-port = 54323
+ip_version = "IPv4"
 
 [studio]
 enabled = true
 port = 54324
 
-[inbucket]
+[local_smtp]
 enabled = true
 port = 54325
 smtp_port = 54326
@@ -47,7 +46,7 @@ jwt_expiry = 3600
 enable_signup = true
 
 [auth.email]
-enable_signup = true
+enabled = true
 double_confirm_changes = true
 enable_confirmations = false
 
