@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { BRAND } from '@/src/theme/colors';
-import { View, Text, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, ScrollView, KeyboardAvoidingView, Platform, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useURL } from 'expo-linking';
-import { KeyRound, CheckCircle2 } from 'lucide-react-native';
+import { ArrowLeft, KeyRound, CheckCircle2 } from 'lucide-react-native';
 import { Input } from '@/src/components/ui/Input';
 import { Button } from '@/src/components/ui/Button';
 import { Icon } from '@/src/components/ui/Icon';
@@ -84,7 +84,7 @@ export default function ResetPasswordScreen() {
   if (recovering) {
     return (
       <View className="flex-1 items-center justify-center bg-surface">
-        <Text className="text-on-surface-variant">Opening your reset link…</Text>
+        <Text className="text-muted">Opening your reset link…</Text>
       </View>
     );
   }
@@ -93,8 +93,8 @@ export default function ResetPasswordScreen() {
     return (
       <View className="flex-1 items-center justify-center bg-surface px-6">
         <Icon icon={CheckCircle2} color={BRAND.primary} size={48} />
-        <Text className="mt-4 text-xl font-bold text-on-surface">Password updated!</Text>
-        <Text className="mt-2 text-sm text-on-surface-variant text-center">
+        <Text className="mt-4 text-xl font-bold text-ink">Password updated!</Text>
+        <Text className="mt-2 text-sm text-muted text-center">
           Redirecting you to the login screen…
         </Text>
       </View>
@@ -109,8 +109,8 @@ export default function ResetPasswordScreen() {
       >
         <View className="flex-1 items-center justify-center px-6">
           <Icon icon={KeyRound} color={BRAND.primary} size={40} />
-          <Text className="mt-4 text-lg font-bold text-on-surface">Reset link not detected</Text>
-          <Text className="mt-2 text-sm text-on-surface-variant text-center">
+          <Text className="mt-4 text-lg font-bold text-ink">Reset link not detected</Text>
+          <Text className="mt-2 text-sm text-muted text-center">
             Open the reset link from your email on this device, or request a new one from the login
             screen.
           </Text>
@@ -133,9 +133,17 @@ export default function ResetPasswordScreen() {
         contentContainerStyle={{ padding: 24, flexGrow: 1, justifyContent: 'center' }}
         keyboardShouldPersistTaps="handled"
       >
+        <Pressable
+          onPress={() => router.replace('/(auth)/auth')}
+          accessibilityRole="button"
+          accessibilityLabel="Back to Login"
+          className="mb-6 h-10 w-10 items-center justify-center rounded-full border border-border bg-white shadow-xs active:opacity-80"
+        >
+          <ArrowLeft size={18} color={BRAND.ink} />
+        </Pressable>
         <Icon icon={KeyRound} color={BRAND.primary} size={40} />
-        <Text className="mt-4 text-2xl font-bold text-on-surface">Set a new password</Text>
-        <Text className="mt-2 text-sm text-on-surface-variant">
+        <Text className="mt-4 text-2xl font-bold text-ink">Set a new password</Text>
+        <Text className="mt-2 text-sm text-muted">
           Choose a strong password with at least 6 characters.
         </Text>
 
@@ -154,7 +162,7 @@ export default function ResetPasswordScreen() {
             secureTextEntry
             placeholder="••••••••"
           />
-          {error && <Text className="text-sm text-error">{error}</Text>}
+          {error && <Text className="text-sm text-danger">{error}</Text>}
           <Button title="Update Password" onPress={handleSubmit} loading={loading} />
         </View>
       </ScrollView>

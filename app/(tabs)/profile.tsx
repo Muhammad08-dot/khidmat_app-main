@@ -490,15 +490,15 @@ export default function ProfileScreen() {
               ))}
             </View>
 
-            <View className="mt-6 rounded-2xl bg-surface-container-lowest border border-outline-variant p-4">
+            <View className="mt-6 rounded-2xl bg-white border border-border p-4 shadow-xs">
               <View className="flex-row items-center gap-2 mb-3">
                 <Icon icon={Languages} color={BRAND.primary} size={16} />
-                <Text className="text-xs font-bold text-on-surface">Language / زبان</Text>
+                <Text className="text-xs font-bold text-ink">Language / زبان</Text>
               </View>
               <View className="flex-row gap-2">
                 <Pressable
                   onPress={() => handleSwitchLang('en')}
-                  className={`flex-1 py-2 rounded-xl border items-center ${lang === 'en' ? 'bg-primary border-primary' : 'border-outline-variant bg-white'}`}
+                  className={`flex-1 py-2 rounded-xl border items-center ${lang === 'en' ? 'bg-primary border-primary' : 'border-border bg-white'}`}
                 >
                   <Text
                     className={`text-xs font-bold ${lang === 'en' ? 'text-white' : 'text-ink'}`}
@@ -508,7 +508,7 @@ export default function ProfileScreen() {
                 </Pressable>
                 <Pressable
                   onPress={() => handleSwitchLang('ur')}
-                  className={`flex-1 py-2 rounded-xl border items-center ${lang === 'ur' ? 'bg-primary border-primary' : 'border-outline-variant bg-white'}`}
+                  className={`flex-1 py-2 rounded-xl border items-center ${lang === 'ur' ? 'bg-primary border-primary' : 'border-border bg-white'}`}
                 >
                   <Text
                     className={`text-xs font-bold ${lang === 'ur' ? 'text-white' : 'text-ink'}`}
@@ -518,17 +518,17 @@ export default function ProfileScreen() {
                 </Pressable>
               </View>
               {lang === 'ur' && (
-                <Text className="text-[10px] text-on-surface-variant mt-2">
+                <Text className="text-[10px] text-muted mt-2">
                   Layout direction updates after restarting the app.
                 </Text>
               )}
             </View>
 
             {/* Theme Changer */}
-            <View className="mt-4 rounded-2xl bg-surface-container-lowest border border-outline-variant p-4">
+            <View className="mt-4 rounded-2xl bg-white border border-border p-4 shadow-xs">
               <View className="flex-row items-center gap-2 mb-3">
                 <Icon icon={Sun} color={BRAND.primary} size={16} />
-                <Text style={{ fontSize: scaled(12) }} className="font-bold text-on-surface">
+                <Text style={{ fontSize: scaled(12) }} className="font-bold text-ink">
                   Theme / Appearance
                 </Text>
               </View>
@@ -541,7 +541,7 @@ export default function ProfileScreen() {
                     className={`flex-1 py-2 rounded-xl border items-center ${
                       themeMode === mode
                         ? 'bg-primary border-primary'
-                        : 'border-outline-variant bg-white'
+                        : 'border-border bg-white'
                     }`}
                   >
                     <Text
@@ -557,10 +557,10 @@ export default function ProfileScreen() {
             </View>
 
             {/* Font Size Control */}
-            <View className="mt-4 rounded-2xl bg-surface-container-lowest border border-outline-variant p-4">
+            <View className="mt-4 rounded-2xl bg-white border border-border p-4 shadow-xs">
               <View className="flex-row items-center gap-2 mb-3">
                 <Icon icon={Type} color={BRAND.primary} size={16} />
-                <Text style={{ fontSize: scaled(12) }} className="font-bold text-on-surface">
+                <Text style={{ fontSize: scaled(12) }} className="font-bold text-ink">
                   Text Size
                 </Text>
               </View>
@@ -579,7 +579,7 @@ export default function ProfileScreen() {
                     className={`flex-1 py-2 rounded-xl border items-center ${
                       fontPreset === item.id
                         ? 'bg-primary border-primary'
-                        : 'border-outline-variant bg-white'
+                        : 'border-border bg-white'
                     }`}
                   >
                     <Text
