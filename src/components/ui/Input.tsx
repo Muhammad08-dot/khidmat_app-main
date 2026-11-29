@@ -5,6 +5,7 @@ import {
   View,
   TextInputProps,
   Pressable,
+  Platform,
 } from 'react-native';
 import { colors } from '@/src/theme/tokens';
 import { isRTL } from '@/src/i18n';
@@ -74,9 +75,12 @@ export const Input: React.FC<InputProps> = ({
           testID={testID}
           placeholderTextColor="#9CA3AF"
           underlineColorAndroid="transparent"
-          style={{
-            textAlign: rtl ? 'right' : 'left',
-          }}
+          style={[
+            {
+              textAlign: rtl ? 'right' : 'left',
+            },
+            Platform.OS === 'web' ? ({ outlineStyle: 'none', outlineWidth: 0 } as any) : undefined,
+          ]}
           className={`flex-1 text-sm text-gray-900 py-3 ${className}`}
           onFocus={(e) => {
             setIsFocused(true);
