@@ -17,23 +17,23 @@
  */
 export const BRAND = {
   /** Tailwind token: `primary` */
-  primary: '#1F5D3F',
+  primary: '#0F766E',
   /** Tailwind token: `primary-hover` */
-  primaryHover: '#17452F',
+  primaryHover: '#0D5C56',
   /** Tailwind token: `ink` */
-  ink: '#14231C',
+  ink: '#0F172A',
   /** Tailwind token: `surface` */
-  surface: '#FBFAF6',
+  surface: '#F8FAFC',
   /** Tailwind token: `surface-raised` */
   surfaceRaised: '#FFFFFF',
   /** Tailwind token: `border` */
-  border: '#E4E2D8',
+  border: '#E2E8F0',
   /** Tailwind token: `accent` / `accent-gold` */
   gold: '#B8863B',
   /** Tailwind token: `accent-terracotta` */
   terracotta: '#C1613F',
-  /** Success / verified / positive. */
-  success: '#059669',
+  /** Success / verified / positive (Mint). */
+  success: '#10B981',
   /** Destructive / delete / cancelled. */
   danger: '#EF4444',
   /** In-progress / attention (amber). */

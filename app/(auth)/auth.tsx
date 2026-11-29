@@ -298,7 +298,7 @@ export default function AuthScreen() {
               </Pressable>
             )}
             <View
-              style={{ backgroundColor: '#1F5D3F' }}
+              style={{ backgroundColor: '#0F766E' }}
               className="mb-4 h-14 w-14 items-center justify-center rounded-2xl shadow-sm"
             >
               <Home size={26} color="#FFFFFF" />
@@ -389,7 +389,7 @@ export default function AuthScreen() {
               /* ==================== MULTI-STEP SIGNUP SCREEN ==================== */
               <View>
                 <View className="mb-3 flex-row items-center gap-2">
-                  <CheckCircle2 size={15} color="#1F5D3F" />
+                  <CheckCircle2 size={15} color="#0F766E" />
                   <Text className="flex-1 text-[11px] text-gray-500">
                     By continuing you agree to Khidmat Terms and Privacy Policy.
                   </Text>

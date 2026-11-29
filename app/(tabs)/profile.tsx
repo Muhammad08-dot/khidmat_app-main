@@ -305,7 +305,7 @@ export default function ProfileScreen() {
   return (
     <ScrollView
       className="flex-1"
-      style={{ backgroundColor: isDark ? '#121212' : '#FBFAF6' }}
+      style={{ backgroundColor: isDark ? '#121212' : '#F8FAFC' }}
       contentContainerStyle={{ paddingTop: Math.max(insets.top + 8, 20), paddingBottom: 120 }}
       showsVerticalScrollIndicator={false}
     >

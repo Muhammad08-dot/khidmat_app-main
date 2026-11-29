@@ -37,20 +37,21 @@ import { isRTL } from '@/src/i18n';
 
 interface Category {
   name: string;
+  priceFrom: string;
   icon: typeof Zap;
   color: string;
   bgColor: string;
 }
 
 export const CATEGORIES: Category[] = [
-  { name: 'Electrician', icon: Zap, color: '#D97706', bgColor: '#FEF3C7' },
-  { name: 'Plumber', icon: Droplet, color: '#2563EB', bgColor: '#DBEAFE' },
-  { name: 'Carpenter', icon: Hammer, color: '#7C3AED', bgColor: '#EDE9FE' },
-  { name: 'Painter', icon: Paintbrush, color: '#DC2626', bgColor: '#FEE2E2' },
-  { name: 'AC Technician', icon: Snowflake, color: '#0284C7', bgColor: '#E0F2FE' },
-  { name: 'House Cleaner', icon: Sparkles, color: '#059669', bgColor: '#D1FAE5' },
-  { name: 'Appliance Repair', icon: Settings, color: '#4B5563', bgColor: '#F3F4F6' },
-  { name: 'Mechanic', icon: Car, color: '#EA580C', bgColor: '#FFEDD5' },
+  { name: 'Electrician', priceFrom: 'From PKR 600', icon: Zap, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'Plumber', priceFrom: 'From PKR 500', icon: Droplet, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'Carpenter', priceFrom: 'From PKR 700', icon: Hammer, color: '#D97706', bgColor: '#FEF3C7' },
+  { name: 'Painter', priceFrom: 'From PKR 850', icon: Paintbrush, color: '#DC2626', bgColor: '#FEE2E2' },
+  { name: 'AC Technician', priceFrom: 'From PKR 1,200', icon: Snowflake, color: '#0284C7', bgColor: '#E0F2FE' },
+  { name: 'House Cleaner', priceFrom: 'From PKR 999', icon: Sparkles, color: '#059669', bgColor: '#D1FAE5' },
+  { name: 'Appliance Repair', priceFrom: 'From PKR 650', icon: Settings, color: '#4B5563', bgColor: '#F3F4F6' },
+  { name: 'Mechanic', priceFrom: 'From PKR 800', icon: Car, color: '#0F766E', bgColor: '#ECFDF5' },
 ];
 
 const TOP_RATED_PROVIDERS = [
@@ -119,7 +120,7 @@ export const CustomerHome: React.FC = () => {
     router.push(`/matching?category=${encodeURIComponent(name)}`);
 
   return (
-    <View className="flex-1" style={{ backgroundColor: isDark ? '#121212' : '#FBFAF6' }}>
+    <View className="flex-1" style={{ backgroundColor: isDark ? '#121212' : '#F8FAFC' }}>
       <ScrollView
         className="flex-1"
         contentContainerStyle={{ paddingTop: Math.max(insets.top + 8, 16), paddingBottom: 110 }}
@@ -128,18 +129,29 @@ export const CustomerHome: React.FC = () => {
         <View className="px-4">
           {/* ================= TOP BAR: BRAND + LOCATION PILL + ALERTS ================= */}
           <View
-            className={`flex-row items-center justify-between mb-4 ${
+            className={`flex-row items-center justify-between mb-3 ${
               rtl ? 'flex-row-reverse' : ''
             }`}
           >
-            <View>
-              <Text
-                testID="home-greeting"
-                style={{ fontSize: scaled(22), color: isDark ? '#F9FAFB' : '#111827' }}
-                className="font-bold"
+            <View className="flex-row items-center gap-2.5">
+              <View
+                style={{ backgroundColor: '#0F766E' }}
+                className="w-9 h-9 rounded-xl items-center justify-center"
               >
-                Khidmat
-              </Text>
+                <ShieldCheck size={19} color="#FFFFFF" />
+              </View>
+              <View>
+                <Text
+                  testID="home-greeting"
+                  style={{ fontSize: scaled(19), color: isDark ? '#F9FAFB' : '#0F172A' }}
+                  className="font-bold leading-tight"
+                >
+                  Khidmat
+                </Text>
+                <Text style={{ fontSize: scaled(9), color: '#0F766E', letterSpacing: 1 }} className="font-bold uppercase">
+                  SERVICES
+                </Text>
+              </View>
             </View>
 
           <View className="flex-row items-center gap-2">
@@ -149,13 +161,13 @@ export const CustomerHome: React.FC = () => {
               onPress={() => router.push('/profile')}
               style={{
                 backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
-                borderColor: isDark ? '#2A3530' : '#E5E7EB',
+                borderColor: isDark ? '#2A3530' : '#E2E8F0',
               }}
               className="flex-row items-center gap-1 px-3 py-1.5 rounded-full border shadow-xs active:opacity-80"
             >
-              <MapPin size={13} color={isDark ? '#34D399' : colors.primary} />
+              <MapPin size={13} color={isDark ? '#34D399' : '#0F766E'} />
               <Text
-                style={{ fontSize: scaled(12), color: isDark ? '#F3F4F6' : '#1F2937' }}
+                style={{ fontSize: scaled(12), color: isDark ? '#F3F4F6' : '#0F172A' }}
                 className="font-semibold"
               >
                 {city}
@@ -168,31 +180,80 @@ export const CustomerHome: React.FC = () => {
               onPress={() => router.push('/notifications')}
               style={{
                 backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
-                borderColor: isDark ? '#2A3530' : '#E5E7EB',
+                borderColor: isDark ? '#2A3530' : '#E2E8F0',
               }}
               className="w-9 h-9 rounded-full border items-center justify-center shadow-xs active:opacity-80"
             >
-              <Bell size={16} color={isDark ? '#E5E7EB' : '#4B5563'} />
+              <Bell size={16} color={isDark ? '#E5E7EB' : '#475569'} />
             </Pressable>
           </View>
         </View>
 
-        {/* ================= MODERN EMERALD HERO: AI + SEARCH ================= */}
+        {/* ================= EXPRESS STATUS & QUICK FILTER CHIPS ================= */}
+        <View className="mb-3">
+          <View
+            style={{ backgroundColor: isDark ? '#112A24' : '#ECFDF5', borderColor: isDark ? '#1B4339' : '#D1FAE5' }}
+            className="self-start flex-row items-center gap-1.5 px-3 py-1 rounded-full border mb-3"
+          >
+            <View style={{ backgroundColor: '#10B981' }} className="w-2 h-2 rounded-full" />
+            <Text style={{ fontSize: scaled(11), color: isDark ? '#6EE7B7' : '#065F46' }} className="font-semibold">
+              30-min express available in {city}
+            </Text>
+          </View>
+
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <View className="flex-row items-center gap-2">
+              <Pressable
+                onPress={() => router.push('/providers')}
+                style={{ backgroundColor: '#0F766E' }}
+                className="px-3.5 py-1.5 rounded-full active:opacity-85"
+              >
+                <Text style={{ fontSize: scaled(11) }} className="font-semibold text-white">
+                  All Services
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/matching?q=emergency')}
+                style={{
+                  backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+                  borderColor: isDark ? '#2A3530' : '#E2E8F0',
+                }}
+                className="px-3.5 py-1.5 rounded-full border active:opacity-80"
+              >
+                <Text style={{ fontSize: scaled(11), color: isDark ? '#E2E8F0' : '#334155' }} className="font-medium">
+                  Emergency Urgent
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/matching?q=budget')}
+                style={{
+                  backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+                  borderColor: isDark ? '#2A3530' : '#E2E8F0',
+                }}
+                className="px-3.5 py-1.5 rounded-full border active:opacity-80"
+              >
+                <Text style={{ fontSize: scaled(11), color: isDark ? '#E2E8F0' : '#334155' }} className="font-medium">
+                  Under PKR 1,000
+                </Text>
+              </Pressable>
+            </View>
+          </ScrollView>
+        </View>
+
+        {/* ================= STITCH THEME 1 HERO: GEMINI AI + SEARCH ================= */}
         <View
-          style={{ backgroundColor: '#163F2B' }}
+          style={{ backgroundColor: '#0F766E' }}
           className="mb-6 rounded-3xl p-4 shadow-md"
         >
-          {/* Trust Pills */}
-          <View className={`flex-row items-center gap-2 mb-3 ${rtl ? 'flex-row-reverse' : ''}`}>
-            <View className="rounded-full bg-white/15 px-2.5 py-0.5">
-              <Text className="text-[10px] font-semibold text-emerald-100">✓ Verified Pros</Text>
+          {/* Header Row */}
+          <View className={`flex-row items-center justify-between mb-3 ${rtl ? 'flex-row-reverse' : ''}`}>
+            <View className="rounded-full bg-white/15 px-2.5 py-1 flex-row items-center gap-1">
+              <Sparkles size={11} color="#A7F3D0" />
+              <Text className="text-[10px] font-semibold text-emerald-50">Gemini AI Diagnosis</Text>
             </View>
-            <View className="rounded-full bg-white/15 px-2.5 py-0.5">
-              <Text className="text-[10px] font-semibold text-emerald-100">Fixed Rates</Text>
-            </View>
-            <View className="rounded-full bg-emerald-400/20 px-2.5 py-0.5">
-              <Text className="text-[10px] font-semibold text-emerald-200">24/7 AI</Text>
-            </View>
+            <Text className="text-[10px] font-bold tracking-wider text-emerald-200 uppercase">
+              SMART DISPATCH
+            </Text>
           </View>
 
           {/* AI Chatbot Entry */}
@@ -203,20 +264,20 @@ export const CustomerHome: React.FC = () => {
           >
             <View className={`flex-row items-center justify-between gap-3 ${rtl ? 'flex-row-reverse' : ''}`}>
               <View className="flex-row items-center gap-2.5 flex-1">
-                <View className="w-9 h-9 rounded-full bg-emerald-500 items-center justify-center">
+                <View style={{ backgroundColor: '#10B981' }} className="w-9 h-9 rounded-full items-center justify-center">
                   <Bot size={18} color="#FFFFFF" />
                 </View>
                 <View className="flex-1">
                   <Text style={{ fontSize: scaled(13) }} className="font-bold text-white">
                     Assalamu Alaikum{firstName ? `, ${firstName}` : ''}!
                   </Text>
-                  <Text style={{ fontSize: scaled(11) }} className="text-emerald-100/85 mt-0.5">
-                    Tap to chat with Khidmat AI Assistant
+                  <Text style={{ fontSize: scaled(11) }} className="text-emerald-100/90 mt-0.5">
+                    Describe your home issue — Gemini AI matches verified pros
                   </Text>
                 </View>
               </View>
-              <View className="rounded-xl bg-white px-3 py-1.5">
-                <Text style={{ fontSize: scaled(11) }} className="font-bold text-emerald-950">
+              <View style={{ backgroundColor: '#10B981' }} className="rounded-xl px-3 py-1.5">
+                <Text style={{ fontSize: scaled(11) }} className="font-bold text-white">
                   Ask AI
                 </Text>
               </View>
@@ -227,11 +288,11 @@ export const CustomerHome: React.FC = () => {
           <View
             style={{
               backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
-              borderColor: focused ? '#34D399' : 'transparent',
+              borderColor: focused ? '#10B981' : 'transparent',
             }}
             className="flex-row items-center rounded-2xl px-3.5 border shadow-xs"
           >
-            <Search size={18} color={isDark ? '#34D399' : colors.primary} />
+            <Search size={18} color={isDark ? '#34D399' : '#0F766E'} />
             <TextInput
               testID="home-search-input"
               value={searchQuery}
@@ -241,7 +302,7 @@ export const CustomerHome: React.FC = () => {
               onSubmitEditing={() => submitSearch()}
               placeholder="Search electrician, plumber, AC repair..."
               placeholderTextColor="#9CA3AF"
-              style={{ fontSize: scaled(14), color: isDark ? '#F9FAFB' : '#111827' }}
+              style={{ fontSize: scaled(14), color: isDark ? '#F9FAFB' : '#0F172A' }}
               className="ml-2.5 flex-1 py-3"
               returnKeyType="search"
             />
@@ -313,13 +374,22 @@ export const CustomerHome: React.FC = () => {
                   >
                     <IconCmp size={20} color={cat.color} />
                   </View>
-                  <Text
-                    numberOfLines={1}
-                    style={{ fontSize: scaled(12), color: isDark ? '#F3F4F6' : '#111827' }}
-                    className="font-bold flex-1"
-                  >
-                    {cat.name}
-                  </Text>
+                  <View className="flex-1">
+                    <Text
+                      numberOfLines={1}
+                      style={{ fontSize: scaled(12), color: isDark ? '#F3F4F6' : '#0F172A' }}
+                      className="font-bold"
+                    >
+                      {cat.name}
+                    </Text>
+                    <Text
+                      numberOfLines={1}
+                      style={{ fontSize: scaled(10), color: isDark ? '#6EE7B7' : '#0F766E' }}
+                      className="font-semibold mt-0.5"
+                    >
+                      {cat.priceFrom}
+                    </Text>
+                  </View>
                 </Pressable>
               );
             })}
@@ -372,12 +442,12 @@ export const CustomerHome: React.FC = () => {
             <View className="w-8 h-8 rounded-full bg-emerald-600 items-center justify-center">
               <ShieldCheck size={18} color="#FFFFFF" />
             </View>
-            <Text style={{ fontSize: scaled(14), color: isDark ? '#D1FAE5' : '#064E3B' }} className="font-bold">
-              100% Verified Professionals
+            <Text style={{ fontSize: scaled(14), color: isDark ? '#D1FAE5' : '#0F172A' }} className="font-bold">
+              Khidmat Tahafuz Guarantee
             </Text>
           </View>
-          <Text style={{ fontSize: scaled(12), color: isDark ? '#A7F3D0' : '#065F46' }} className="leading-relaxed">
-            Every Khidmat pro undergoes national CNIC background checks, technical skill audits, and fixed-rate verification.
+          <Text style={{ fontSize: scaled(12), color: isDark ? '#A7F3D0' : '#475569' }} className="leading-relaxed">
+            CNIC Verified Ustads • Standardized PKR Rates • 7-Day Post-Service Warranty
           </Text>
           <Pressable
             onPress={() => router.push('/safety')}

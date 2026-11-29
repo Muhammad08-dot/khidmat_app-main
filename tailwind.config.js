@@ -8,19 +8,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: '#14231C',
-        surface: '#FBFAF6',
+        ink: '#0F172A',
+        surface: '#F8FAFC',
         'surface-raised': '#FFFFFF',
-        primary: '#1F5D3F',
-        'primary-hover': '#17452F',
+        primary: '#0F766E',
+        'primary-hover': '#0D5C56',
         accent: '#B8863B',
         'accent-gold': '#B8863B',
         'accent-terracotta': '#C1613F',
-        'accent-sage': '#7FA894',
+        'accent-sage': '#10B981',
         'accent-sky': '#4A7FA0',
-        border: '#E4E2D8',
+        border: '#E2E8F0',
         // Semantic status colors (keep in sync with src/theme/colors.ts BRAND).
-        success: '#059669',
+        success: '#10B981',
         danger: '#EF4444',
         warning: '#F59E0B',
         caution: '#C2410C',

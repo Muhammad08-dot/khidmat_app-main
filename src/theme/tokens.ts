@@ -11,18 +11,18 @@
  */
 
 export const colors = {
-  // Brand Greens
-  primary: '#1F5D3F', // Brand green (contrast >= 4.5:1 on white)
-  primaryDark: '#17452F',
-  primarySoft: '#E8F5EE', // Subtle green tint for chips/active states
-  primaryHover: '#164E33',
+  // Brand Greens (Theme 1: Fresh Mint & Sage Minimalist)
+  primary: '#0F766E', // Brand teal-emerald (contrast >= 4.5:1 on white)
+  primaryDark: '#0D5C56',
+  primarySoft: '#ECFDF5', // Subtle mint tint for chips/active states
+  primaryHover: '#115E59',
 
   // Neutrals / Surfaces
-  background: '#FAFAF8', // Crisp near-white background
+  background: '#F8FAFC', // Crisp near-white background
   surface: '#FFFFFF', // Clean elevated surface
   surfaceRaised: '#FFFFFF',
-  border: '#E5E7EB', // Subtle light gray border
-  borderSubtle: '#F3F4F6',
+  border: '#E2E8F0', // Subtle light gray border
+  borderSubtle: '#F1F5F9',
 
   // Typography
   text: '#111827', // Slate 900 primary text
