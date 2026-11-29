@@ -309,101 +309,150 @@ export default function ProfileScreen() {
       contentContainerStyle={{ paddingTop: Math.max(insets.top + 8, 20), paddingBottom: 120 }}
       showsVerticalScrollIndicator={false}
     >
-      <View className="px-4">
-        <Text
-          style={{ fontSize: scaled(24), color: isDark ? '#F9FAFB' : '#111827' }}
-          className="font-display font-medium"
-        >
-          Profile
-        </Text>
+      <View className="px-4" style={{ maxWidth: 640, width: '100%', alignSelf: 'center' }}>
+        {/* Header Bar (Ref Image 3) */}
+        <View className="flex-row items-center justify-between mb-4">
+          <Text
+            style={{ fontSize: scaled(26), color: isDark ? '#F9FAFB' : '#111827' }}
+            className="font-display font-bold"
+          >
+            Profile
+          </Text>
+          <Pressable
+            onPress={handleModeSwitch}
+            style={{
+              backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+              borderColor: isDark ? '#2A3530' : '#E5E7EB',
+            }}
+            className="h-10 w-10 items-center justify-center rounded-full border shadow-xs active:opacity-80"
+          >
+            <Icon icon={ArrowRightLeft} color={isDark ? '#34D399' : BRAND.primary} size={18} />
+          </Pressable>
+        </View>
 
-        {/* Hero banner */}
-        <View className="mt-4 overflow-hidden rounded-2xl border border-border bg-surface-raised p-5">
-          <View className="items-center">
-            <View>
+        {/* Horizontal Profile Summary Card (Ref Image 3) */}
+        <View
+          style={{
+            backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+            borderColor: isDark ? '#2A3530' : '#E5E7EB',
+          }}
+          className="rounded-3xl border p-4 shadow-xs"
+        >
+          <View className="flex-row items-center gap-3.5">
+            <Pressable onPress={handleEditPhoto} className="relative">
               <Avatar
                 src={userProfile.photoURL}
                 name={userProfile.name}
-                className="h-24 w-24 border-4 border-white shadow-md"
+                className="h-16 w-16 border-2 border-emerald-500/30"
               />
-              <Pressable
-                onPress={handleEditPhoto}
-                className="absolute inset-0 items-center justify-center rounded-full bg-black/40"
-              >
-                <Icon icon={Camera} color="#fff" size={20} />
-                <Text className="text-[10px] font-semibold text-white">
-                  {uploading ? 'Uploading...' : 'Edit'}
-                </Text>
-              </Pressable>
-            </View>
-
-            <View className="mt-4 items-center">
-              <View className="flex-row items-center gap-2">
-                <Text className="text-2xl font-semibold capitalize text-ink">
-                  {userProfile.name}
-                </Text>
-                {isProvider && userProfile.tier && <TierBadge tier={userProfile.tier} />}
+              <View className="absolute -bottom-1 -right-1 h-6 w-6 items-center justify-center rounded-full bg-primary border-2 border-white">
+                <Icon icon={Camera} color="#fff" size={11} />
               </View>
-              <Text className="mt-1 flex-row items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
-                {isProvider ? (
-                  <>
-                    <Icon icon={Briefcase} color={BRAND.primary} size={12} /> Service Provider —{' '}
-                    {userProfile.category}
-                  </>
-                ) : (
-                  <>
-                    <Icon icon={Shield} color={BRAND.primary} size={12} /> Client Account
-                  </>
-                )}
+            </Pressable>
+
+            <View className="flex-1 min-w-0">
+              <Text
+                numberOfLines={1}
+                style={{ fontSize: scaled(18), color: isDark ? '#F9FAFB' : '#111827' }}
+                className="font-bold capitalize"
+              >
+                {userProfile.name}
               </Text>
-
-              {isProvider && userProfile.bio && (
-                <Text className="mt-3 max-w-lg text-center text-sm italic text-ink/60">
-                  "{userProfile.bio}"
-                </Text>
-              )}
-
-              {photoError && (
-                <Text className="mt-2 text-xs font-medium text-red-500">{photoError}</Text>
-              )}
-
-              <View className="mt-4 items-center gap-3">
-                <View
-                  className={`rounded-full border px-3 py-1.5 ${
-                    isWorkerMode
-                      ? 'border-primary/20 bg-primary/10'
-                      : 'border-accent-gold/20 bg-accent-gold/10'
-                  }`}
-                >
-                  <Text
-                    className={`text-[10px] font-bold ${
-                      isWorkerMode ? 'text-primary' : 'text-accent-gold'
-                    }`}
-                  >
-                    {isWorkerMode ? '🔧 Worker Mode' : '👤 Client Mode'}
+              <Text
+                numberOfLines={1}
+                style={{ fontSize: scaled(12), color: isDark ? '#9CA3AF' : '#6B7280' }}
+                className="mt-0.5"
+              >
+                {isProvider ? userProfile.category || 'Provider' : 'Client'} •{' '}
+                {userProfile.city || 'Pakistan'}
+              </Text>
+              <View className="mt-1.5 flex-row items-center gap-2">
+                <View className="rounded-full bg-emerald-500/15 px-2.5 py-0.5">
+                  <Text className="text-[10px] font-bold text-emerald-700">
+                    {isWorkerMode ? 'Worker Mode' : 'Verified Member'}
                   </Text>
                 </View>
-                <Pressable
-                  onPress={handleModeSwitch}
-                  className="flex-row items-center gap-1.5 rounded-xl bg-primary px-5 py-2.5"
-                >
-                  <Icon icon={ArrowRightLeft} color="#fff" size={14} />
-                  <Text className="text-xs font-bold text-white">
-                    Switch to {isWorkerMode ? 'Client' : 'Worker'} Mode
-                  </Text>
-                </Pressable>
+                {isProvider && userProfile.tier && <TierBadge tier={userProfile.tier} />}
               </View>
             </View>
+
+            <Pressable
+              onPress={handleEditPhoto}
+              style={{ backgroundColor: isDark ? '#26322C' : '#F3F4F6' }}
+              className="rounded-full px-3.5 py-1.5 active:opacity-80"
+            >
+              <Text
+                style={{ color: isDark ? '#F3F4F6' : '#374151' }}
+                className="text-xs font-semibold"
+              >
+                {uploading ? '...' : 'Edit'}
+              </Text>
+            </Pressable>
           </View>
+
+          {photoError && (
+            <Text className="mt-2 text-xs font-medium text-red-500">{photoError}</Text>
+          )}
         </View>
 
-        <View className="mt-5 gap-4">
+        {/* 3-Column Stats Row (Ref Image 3) */}
+        <View className="mt-3.5 flex-row gap-2.5">
+          {[
+            {
+              value: isProvider ? String(userProfile.totalJobs ?? 0) : 'Active',
+              label: isProvider ? 'Jobs' : 'Status',
+            },
+            {
+              value: userProfile.city || 'Lahore',
+              label: 'City',
+            },
+            {
+              value: isProvider ? String((userProfile.rating ?? 5.0).toFixed(1)) : '4.9 ★',
+              label: 'Rating',
+            },
+          ].map((stat) => (
+            <View
+              key={stat.label}
+              style={{
+                backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+                borderColor: isDark ? '#2A3530' : '#E5E7EB',
+              }}
+              className="flex-1 items-center rounded-2xl border py-3.5 px-2 shadow-xs"
+            >
+              <Text
+                numberOfLines={1}
+                style={{ fontSize: scaled(16), color: isDark ? '#F9FAFB' : '#111827' }}
+                className="font-bold"
+              >
+                {stat.value}
+              </Text>
+              <Text
+                style={{ fontSize: scaled(11), color: isDark ? '#9CA3AF' : '#6B7280' }}
+                className="mt-0.5"
+              >
+                {stat.label}
+              </Text>
+            </View>
+          ))}
+        </View>
+
+        {/* Account Section */}
+        <Text
+          style={{ fontSize: scaled(13), color: isDark ? '#9CA3AF' : '#374151' }}
+          className="mt-6 mb-2.5 font-bold"
+        >
+          Account
+        </Text>
+        <View className="gap-4">
           {/* Contact information */}
-          <View className="rounded-2xl border border-border bg-surface-raised p-5">
-            <Text className="mb-4 flex-row items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-ink/40">
-              <Icon icon={Mail} color={BRAND.muted} size={14} /> Contact Information
-            </Text>
-            <View className="gap-4">
+          <View
+            style={{
+              backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+              borderColor: isDark ? '#2A3530' : '#E5E7EB',
+            }}
+            className="rounded-2xl border p-4 shadow-xs"
+          >
+            <View className="gap-3.5">
               {[
                 {
                   icon: Mail,

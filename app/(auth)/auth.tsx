@@ -19,6 +19,9 @@ import {
   Phone,
   Camera,
   Sparkles,
+  ArrowLeft,
+  Home,
+  CheckCircle2,
 } from 'lucide-react-native';
 import { useAuth } from '@/src/context/AuthContext';
 import { MapSelector } from '@/src/components/features/MapSelector';
@@ -274,180 +277,127 @@ export default function AuthScreen() {
           paddingVertical: 32,
           flexGrow: 1,
           justifyContent: 'center',
+          alignItems: 'center',
         }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {/* Brand Header */}
-        <View className="mb-6 items-center">
-          <Image
-            source={require('@/assets/logo.jpeg')}
-            style={{ width: 68, height: 68, borderRadius: 16 }}
-            className="mb-2.5 shadow-sm"
-            resizeMode="cover"
-          />
-          <View className="flex-row items-center gap-1.5">
-            <Text className="font-display text-2xl font-bold tracking-tight text-primary">
-              Khidmat
-            </Text>
-            <Text className="text-base font-bold text-accent-gold">خدمت</Text>
-          </View>
-          <Text className="mt-1 text-center text-xs font-medium text-gray-500">
-            Trusted doorstep services across Pakistan
-          </Text>
-        </View>
-
-        {/* Global Notifications */}
-        {error ? (
-          <View className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3">
-            <Text className="text-xs font-semibold text-red-600">{error}</Text>
-          </View>
-        ) : null}
-
-        {notice ? (
-          <View className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
-            <Text className="text-xs font-semibold text-emerald-700">{notice}</Text>
-          </View>
-        ) : null}
-
-        {/* Main Card (Single Surface, Modern Elevated Container) */}
-        <View className="w-full rounded-2xl bg-white border border-border p-6 shadow-sm">
-          {isLogin ? (
-            /* ==================== LOGIN SCREEN (S-1) ==================== */
-            <View>
-              <Text
-                className={`text-xl font-bold text-gray-900 mb-1 ${
-                  rtl ? 'text-right' : 'text-left'
-                }`}
-              >
-                Welcome Back
-              </Text>
-              <Text
-                className={`text-xs text-gray-500 mb-5 ${
-                  rtl ? 'text-right' : 'text-left'
-                }`}
-              >
-                Sign in to manage bookings and request verified services.
-              </Text>
-
-              <Input
-                testID="auth-email-input"
-                label="Email Address"
-                placeholder="name@example.com"
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoComplete="email"
-                textContentType="emailAddress"
-                containerClassName="mb-3.5"
-                leadingIcon={<Mail size={16} color={BRAND.muted} />}
-              />
-
-              <Input
-                testID="auth-password-input"
-                label="Password"
-                placeholder="Enter your password"
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry={!showLoginPassword}
-                showPasswordToggle
-                isPasswordVisible={showLoginPassword}
-                onTogglePassword={() => setShowLoginPassword(!showLoginPassword)}
-                autoComplete="current-password"
-                textContentType="password"
-                containerClassName="mb-2"
-                leadingIcon={<Lock size={16} color={BRAND.muted} />}
-              />
-
+        <View style={{ width: '100%', maxWidth: 420 }}>
+          {/* Top Bar: Back Button + Emerald App Badge (Ref Images 1 & 2) */}
+          <View className="mb-5">
+            {!isLogin && (
               <Pressable
-                testID="auth-forgot-password"
-                onPress={handleForgotPassword}
-                className="mb-4 self-end"
+                onPress={() => {
+                  if (signupStep > 0) setSignupStep(signupStep - 1);
+                  else setIsLogin(true);
+                  setError(null);
+                }}
+                className="mb-4 h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white shadow-xs"
               >
-                <Text className="text-xs font-semibold text-primary">
-                  Forgot password?
-                </Text>
+                <ArrowLeft size={18} color="#111827" />
               </Pressable>
-
-              <Button
-                testID="auth-login-button"
-                title="Login to Account"
-                onPress={handleLoginSubmit}
-                loading={loading}
-                fullWidth
-                className="mb-4"
-              />
-
-              <View className="flex-row items-center my-3">
-                <View className="flex-1 h-px bg-gray-200" />
-                <Text className="mx-3 text-xs font-medium text-gray-400">or</Text>
-                <View className="flex-1 h-px bg-gray-200" />
-              </View>
-
-              <GoogleButton
-                testID="auth-google-button"
-                onPress={handleGoogleSignIn}
-                label="Continue with Google"
-                loading={loading}
-                className="mb-3"
-              />
-
-              {showDemoLogin && (
-                <Button
-                  testID="auth-demo-button"
-                  title="⚡ Quick Demo Login (Dev Mode)"
-                  variant="outline"
-                  onPress={async () => {
-                    setError(null);
-                    setLoading(true);
-                    try {
-                      try {
-                        await signIn('testuser@khidmat.app', 'Test123456!');
-                      } catch {
-                        await signUp(
-                          'testuser@khidmat.app',
-                          'Test123456!',
-                          'Test User',
-                          '+923001234567',
-                          'Lahore',
-                          'customer',
-                          { lat: 31.5204, lng: 74.3587 }
-                        );
-                      }
-                      router.replace('/');
-                    } catch (e: any) {
-                      setError(e.message || 'Could not log in with test account.');
-                    } finally {
-                      setLoading(false);
-                    }
-                  }}
-                  fullWidth
-                  className="mt-1"
-                />
-              )}
+            )}
+            <View
+              style={{ backgroundColor: '#1F5D3F' }}
+              className="mb-4 h-14 w-14 items-center justify-center rounded-2xl shadow-sm"
+            >
+              <Home size={26} color="#FFFFFF" />
             </View>
-          ) : (
-            /* ==================== MULTI-STEP SIGNUP SCREEN (S-2) ==================== */
-            <View>
-              <Text
-                className={`text-xl font-bold text-gray-900 mb-1 ${
-                  rtl ? 'text-right' : 'text-left'
-                }`}
-              >
-                Create Account
-              </Text>
-              <Text
-                className={`text-xs text-gray-500 mb-4 ${
-                  rtl ? 'text-right' : 'text-left'
-                }`}
-              >
-                Join Khidmat to hire verified pros or earn as a service provider.
-              </Text>
+            <Text
+              className={`text-3xl font-bold tracking-tight text-gray-900 ${
+                rtl ? 'text-right' : 'text-left'
+              }`}
+            >
+              {isLogin ? 'Welcome back' : 'Create your account'}
+            </Text>
+            <Text
+              className={`mt-1.5 text-sm leading-5 text-gray-500 ${
+                rtl ? 'text-right' : 'text-left'
+              }`}
+            >
+              {isLogin
+                ? 'Sign in to manage bookings and request verified services.'
+                : 'Start booking verified pros and managing jobs across Pakistan.'}
+            </Text>
+          </View>
 
-              <StepIndicator
-                steps={signupSteps}
-                currentStep={signupStep}
+          {/* Global Notifications */}
+          {error ? (
+            <View className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3">
+              <Text className="text-xs font-semibold text-red-600">{error}</Text>
+            </View>
+          ) : null}
+
+          {notice ? (
+            <View className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+              <Text className="text-xs font-semibold text-emerald-700">{notice}</Text>
+            </View>
+          ) : null}
+
+          {/* Main Elevated White Form Card */}
+          <View className="w-full rounded-3xl bg-white border border-gray-100 p-5 shadow-sm">
+            {isLogin ? (
+              /* ==================== LOGIN SCREEN ==================== */
+              <View>
+                <Input
+                  testID="auth-email-input"
+                  placeholder="Email address"
+                  value={email}
+                  onChangeText={setEmail}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoComplete="email"
+                  textContentType="emailAddress"
+                  containerClassName="mb-3"
+                  leadingIcon={<Mail size={16} color={BRAND.muted} />}
+                />
+
+                <Input
+                  testID="auth-password-input"
+                  placeholder="Password"
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry={!showLoginPassword}
+                  showPasswordToggle
+                  isPasswordVisible={showLoginPassword}
+                  onTogglePassword={() => setShowLoginPassword(!showLoginPassword)}
+                  autoComplete="current-password"
+                  textContentType="password"
+                  containerClassName="mb-2"
+                  leadingIcon={<Lock size={16} color={BRAND.muted} />}
+                />
+
+                <Pressable
+                  testID="auth-forgot-password"
+                  onPress={handleForgotPassword}
+                  className="mb-4 self-end"
+                >
+                  <Text className="text-xs font-semibold text-primary">
+                    Forgot password?
+                  </Text>
+                </Pressable>
+
+                <Button
+                  testID="auth-login-button"
+                  title="Sign in"
+                  onPress={handleLoginSubmit}
+                  loading={loading}
+                  fullWidth
+                />
+              </View>
+            ) : (
+              /* ==================== MULTI-STEP SIGNUP SCREEN ==================== */
+              <View>
+                <View className="mb-3 flex-row items-center gap-2">
+                  <CheckCircle2 size={15} color="#1F5D3F" />
+                  <Text className="flex-1 text-[11px] text-gray-500">
+                    By continuing you agree to Khidmat Terms and Privacy Policy.
+                  </Text>
+                </View>
+
+                <StepIndicator
+                  steps={signupSteps}
+                  currentStep={signupStep}
                 className="mb-5"
               />
 
@@ -719,6 +669,63 @@ export default function AuthScreen() {
             </View>
           )}
 
+          </View>
+
+          {isLogin && (
+            <View className="mt-5">
+              <View className="mb-4 flex-row items-center">
+                <View className="h-px flex-1 bg-gray-200" />
+                <Text className="mx-3 text-xs font-medium text-gray-400">or continue with</Text>
+                <View className="h-px flex-1 bg-gray-200" />
+              </View>
+
+              <View className="flex-row gap-3">
+                <View className="flex-1">
+                  <GoogleButton
+                    testID="auth-google-button"
+                    onPress={handleGoogleSignIn}
+                    label="Google"
+                    loading={loading}
+                  />
+                </View>
+                {showDemoLogin && (
+                  <View className="flex-1">
+                    <Button
+                      testID="auth-demo-button"
+                      title="Quick Demo"
+                      variant="outline"
+                      onPress={async () => {
+                        setError(null);
+                        setLoading(true);
+                        try {
+                          try {
+                            await signIn('testuser@khidmat.app', 'Test123456!');
+                          } catch {
+                            await signUp(
+                              'testuser@khidmat.app',
+                              'Test123456!',
+                              'Test User',
+                              '+923001234567',
+                              'Lahore',
+                              'customer',
+                              { lat: 31.5204, lng: 74.3587 }
+                            );
+                          }
+                          router.replace('/');
+                        } catch (e: any) {
+                          setError(e.message || 'Could not log in with test account.');
+                        } finally {
+                          setLoading(false);
+                        }
+                      }}
+                      fullWidth
+                    />
+                  </View>
+                )}
+              </View>
+            </View>
+          )}
+
           {/* Switch Login / Signup Footer */}
           <Pressable
             testID="auth-switch-button"
@@ -727,12 +734,12 @@ export default function AuthScreen() {
               setError(null);
               setSignupStep(0);
             }}
-            className="mt-6 items-center pt-4 border-t border-gray-100"
+            className="mt-5 items-center py-2"
           >
-            <Text className="text-xs font-semibold text-gray-600">
-              {isLogin ? "Don't have an account? " : 'Already registered? '}
-              <Text className="text-primary font-bold">
-                {isLogin ? 'Sign Up' : 'Log In'}
+            <Text className="text-xs font-medium text-gray-500">
+              {isLogin ? 'New to Khidmat? ' : 'Already registered? '}
+              <Text className="font-bold text-primary">
+                {isLogin ? 'Create account' : 'Sign in'}
               </Text>
             </Text>
           </Pressable>
