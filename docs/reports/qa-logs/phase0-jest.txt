@@ -1,8 +1,8 @@
-﻿node.exe : PASS src/services/supabase/__tests__/client.test.ts (13.305 s)
+﻿node.exe : PASS src/services/supabase/__tests__/client.test.ts (15.636 s)
 At line:1 char:1
 + & "D:\node/node.exe" "D:\node/node_modules/npm/bin/npx-cli.js" jest - ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (PASS src/servic...t.ts (13.305 s):String) [], RemoteException
+    + CategoryInfo          : NotSpecified: (PASS src/servic...t.ts (15.636 s):String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 
@@ -86,15 +86,10 @@ properties of undefined (reading 'default')
       at SupabaseAuthClient._autoRefreshTokenTick (node_modules/@supabase/auth-js/src/GoTrueClient.ts:5597:17)
       at Timeout._onTimeout (node_modules/@supabase/auth-js/src/GoTrueClient.ts:5344:7)
 
-PASS src/components/ui/__tests__/primitives.test.tsx (13.702 s)
-PASS src/services/supabase/__tests__/adminFlows.test.ts (13.786 s)
-PASS src/services/supabase/__tests__/bookingStatusRace.test.ts (13.778 s)
-PASS src/services/supabase/__tests__/accountDeletion.test.ts
-PASS src/services/supabase/__tests__/audit.test.ts (14.114 s)
-PASS src/i18n/__tests__/authDirection.test.ts
-PASS src/services/api/__tests__/errorReporter.test.ts
-PASS src/services/supabase/__tests__/phase3Features.test.ts
-PASS src/utils/__tests__/authRedirect.test.ts
+PASS src/services/supabase/__tests__/bookingStatusRace.test.ts (16.374 s)
+PASS src/services/supabase/__tests__/adminFlows.test.ts (16.293 s)
+PASS src/services/supabase/__tests__/phase3Features.test.ts (16.332 s)
+PASS src/services/supabase/__tests__/audit.test.ts (16.62 s)
 PASS src/services/supabase/__tests__/kyc.test.ts
   ● Console
 
@@ -122,6 +117,10 @@ entry[33m.[39mmessage)[33m;[39m
       at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
       at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
 
+PASS src/utils/__tests__/authUrlParser.test.ts
+PASS src/services/supabase/__tests__/legacy.test.ts
+PASS src/utils/__tests__/errorMessages.test.ts
+PASS src/services/supabase/__tests__/demoChecklist.test.ts (17.511 s)
 PASS src/services/__tests__/errors.test.ts
   ● Console
 
@@ -174,66 +173,69 @@ entry[33m.[39mmessage)[33m;[39m
       at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
       at _throw (node_modules/@babel/runtime/helpers/asyncToGenerator.js:20:9)
 
-PASS src/utils/__tests__/errorMessages.test.ts
-PASS src/utils/__tests__/ratings.test.ts
-PASS src/i18n/__tests__/direction.test.ts
-PASS src/utils/__tests__/authUrlParser.test.ts
-PASS src/services/supabase/__tests__/legacy.test.ts
-PASS src/theme/__tests__/tokens.test.ts
-PASS src/utils/__tests__/demoAuth.test.ts
+PASS src/services/supabase/__tests__/accountDeletion.test.ts
 PASS src/i18n/__tests__/i18n.test.ts
-PASS src/components/layout/__tests__/ErrorBoundary.test.tsx
-PASS src/services/supabase/__tests__/trackingBroadcast.test.ts
-PASS src/utils/__tests__/location.test.ts
+PASS src/i18n/__tests__/qa-i18n-parity.test.ts
 PASS src/utils/__tests__/privacy.test.ts
-PASS src/services/supabase/__tests__/demoChecklist.test.ts (14.927 s)
-PASS src/components/__tests__/screens.test.tsx (21.158 s)
+PASS src/i18n/__tests__/authDirection.test.ts
+PASS src/utils/__tests__/location.test.ts
+PASS src/utils/__tests__/demoAuth.test.ts
+PASS src/utils/__tests__/authRedirect.test.ts
+PASS src/components/layout/__tests__/ErrorBoundary.test.tsx
+PASS src/utils/__tests__/ratings.test.ts
+PASS src/utils/__tests__/qa-logic.test.ts
+PASS src/theme/__tests__/tokens.test.ts
+PASS src/i18n/__tests__/direction.test.ts
+PASS src/services/api/__tests__/errorReporter.test.ts
+PASS src/services/supabase/__tests__/trackingBroadcast.test.ts
+PASS src/components/ui/__tests__/primitives.test.tsx
+PASS src/components/__tests__/screens.test.tsx (30.391 s)
 A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due 
 to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure 
 that .unref() was called on them.
 -------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------
 File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                   
 -------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------
-All files                |   28.12 |    24.88 |   21.71 |   29.13 |                                                                                                     
- app                     |   10.74 |     5.27 |     3.3 |   11.22 |                                                                                                     
+All files                |   29.03 |    24.74 |   21.85 |   30.01 |                                                                                                     
+ app                     |   10.93 |     5.27 |     3.3 |   11.41 |                                                                                                     
   +not-found.tsx         |       0 |      100 |       0 |       0 | 9-41                                                                                                
-  _layout.tsx            |       0 |        0 |       0 |       0 | 17-166                                                                                              
+  _layout.tsx            |       0 |        0 |       0 |       0 | 18-167                                                                                              
   admin.tsx              |   33.33 |     12.5 |    3.57 |   33.92 | 43-46,60-68,81,87-88,99-102,107-110,116,122-124,129,139,176-362                                     
   categories.tsx         |       0 |        0 |       0 |       0 | 33-126                                                                                              
-  chat.tsx               |       0 |        0 |       0 |       0 | 70-592                                                                                              
+  chat.tsx               |       0 |        0 |       0 |       0 | 71-597                                                                                              
   privacy.tsx            |       0 |        0 |       0 |       0 | 9-117                                                                                               
-  providers.tsx          |   23.89 |    11.22 |    12.5 |   25.49 | 83-109,120-203,233-369                                                                              
+  providers.tsx          |   24.56 |    11.22 |    12.5 |   26.21 | 85-111,122-205,239-379                                                                              
   safety.tsx             |       0 |        0 |       0 |       0 | 10-110                                                                                              
   terms.tsx              |       0 |        0 |       0 |       0 | 9-111                                                                                               
  app/(auth)              |   18.22 |     7.69 |    7.14 |   18.36 |                                                                                                     
   _layout.tsx            |       0 |      100 |       0 |       0 | 4                                                                                                   
   auth.tsx               |    24.5 |      9.9 |    9.52 |   24.48 | 99-112,117-134,138-149,153-170,175-213,218-237,242-255,356-728                                      
   reset-password.tsx     |       0 |        0 |       0 |       0 | 22-127                                                                                              
- app/(booking)           |   40.41 |    45.71 |   29.62 |   41.42 |                                                                                                     
+ app/(booking)           |   39.86 |    44.85 |   28.57 |   40.84 |                                                                                                     
   _layout.tsx            |       0 |      100 |       0 |       0 | 4                                                                                                   
   booking.tsx            |   67.81 |    64.86 |   57.14 |   67.44 | 107-109,126-130,156-195,211-219,245,301,332                                                         
-  matching.tsx           |       0 |        0 |       0 |       0 | 40-210                                                                                              
+  matching.tsx           |       0 |        0 |       0 |       0 | 43-220                                                                                              
  app/(booking)/track     |   67.85 |     32.2 |   42.85 |   71.15 |                                                                                                     
   [id].tsx               |   67.85 |     32.2 |   42.85 |   71.15 | 84-86,112,123-124,129-132,142-154,161-162,192                                                       
- app/(tabs)              |   15.19 |    14.12 |      10 |   14.89 |                                                                                                     
+ app/(tabs)              |   14.97 |    13.67 |    9.64 |   14.65 |                                                                                                     
   _layout.tsx            |       0 |        0 |       0 |       0 | 18-28                                                                                               
   bookings.tsx           |   34.06 |    28.49 |   22.44 |   33.33 | 106-108,112-128,151-179,183-204,212-297,302-336,344-345,359-368,380,420-461,584-756,769-845,864-881 
   inbox.tsx              |       0 |        0 |       0 |       0 | 33-152                                                                                              
   index.tsx              |       0 |        0 |       0 |       0 | 7-13                                                                                                
   notifications.tsx      |       0 |        0 |       0 |       0 | 13-95                                                                                               
-  profile.tsx            |       0 |        0 |       0 |       0 | 53-802                                                                                              
+  profile.tsx            |       0 |        0 |       0 |       0 | 57-884                                                                                              
  app/auth                |       0 |        0 |       0 |       0 |                                                                                                     
   callback.tsx           |       0 |        0 |       0 |       0 | 8-55                                                                                                
   complete-profile.tsx   |       0 |        0 |       0 |       0 | 9-77                                                                                                
  app/provider            |       0 |        0 |       0 |       0 |                                                                                                     
   [id].tsx               |       0 |        0 |       0 |       0 | 52-394                                                                                              
- src/components/features |   26.33 |    23.35 |    14.7 |   27.31 |                                                                                                     
+ src/components/features |   36.44 |    23.13 |   17.14 |   38.24 |                                                                                                     
   AgentStatus.tsx        |       0 |        0 |       0 |       0 | 18-79                                                                                               
-  CustomerHome.tsx       |   58.97 |    35.71 |   27.77 |   59.45 | 101,107-108,112,140-214,225-255,270-289                                                             
+  CustomerHome.tsx       |   60.46 |     40.9 |   26.31 |   60.97 | 108,114-115,119,149-252,263-293,308-327                                                             
   LiveMap.tsx            |      60 |       50 |   33.33 |      75 | 51                                                                                                  
   MapSelector.tsx        |   14.28 |        0 |       0 |   16.66 | 26-49                                                                                               
   ProviderHome.tsx       |   30.47 |       30 |   19.04 |   30.61 | 60-84,88-97,102-110,115-134,139-141,145-152,157-183,353-384,414-477                                 
-  SiteAgentWidget.tsx    |       0 |        0 |       0 |       0 | 26-206                                                                                              
+  SiteAgentWidget.tsx    |   42.85 |    11.39 |   10.52 |   48.97 | 55-57,74-92,97-98,105,127-281                                                                       
  src/components/layout   |   68.75 |    66.66 |      75 |   68.75 |                                                                                                     
   ErrorBoundary.tsx      |   68.75 |    66.66 |      75 |   68.75 | 44-51                                                                                               
  src/components/ui       |   72.16 |    57.71 |   58.06 |   73.68 |                                                                                                     
@@ -253,8 +255,9 @@ All files                |   28.12 |    24.88 |   21.71 |   29.13 |
   StepIndicator.tsx      |     100 |    95.23 |     100 |     100 | 27                                                                                                  
   TierBadge.tsx          |    82.6 |    88.88 |     100 |    82.6 | 29-32                                                                                               
   Toast.tsx              |   83.33 |    57.14 |     100 |     100 | 33,37-39                                                                                            
- src/context             |       0 |        0 |       0 |       0 |                                                                                                     
+ src/context             |    4.41 |        0 |    5.88 |    4.34 |                                                                                                     
   AuthContext.tsx        |       0 |        0 |       0 |       0 | 12-366                                                                                              
+  PreferencesContext.tsx |    25.8 |        0 |   16.66 |   24.13 | 40-79                                                                                               
  src/hooks               |       0 |        0 |       0 |       0 |                                                                                                     
   useDebounce.ts         |       0 |      100 |       0 |       0 | 4-16                                                                                                
   useSupabase.ts         |       0 |        0 |       0 |       0 | 19-199                                                                                              
@@ -285,19 +288,19 @@ All files                |   28.12 |    24.88 |   21.71 |   29.13 |
  src/types               |       0 |        0 |       0 |       0 |                                                                                                     
   database.types.ts      |       0 |        0 |       0 |       0 |                                                                                                     
   models.ts              |       0 |        0 |       0 |       0 |                                                                                                     
- src/utils               |   71.09 |     70.7 |      65 |   73.39 |                                                                                                     
-  authUrlParser.ts       |   96.42 |     82.6 |     100 |   96.42 | 80                                                                                                  
+ src/utils               |   75.78 |    75.75 |      70 |   77.06 |                                                                                                     
+  authUrlParser.ts       |   96.42 |    86.95 |     100 |   96.42 | 80                                                                                                  
   demoAuth.ts            |     100 |     87.5 |     100 |     100 | 10                                                                                                  
   errorMessages.ts       |   71.42 |       50 |     100 |   71.42 | 36-41                                                                                               
   eventEmitter.ts        |       0 |        0 |       0 |       0 | 11-32                                                                                               
   geolocation.ts         |       0 |        0 |       0 |       0 | 12-29                                                                                               
-  location.ts            |   70.58 |       25 |   66.66 |   73.33 | 44-45,54-55                                                                                         
-  privacy.ts             |   86.66 |    82.75 |     100 |     100 | 11,23,46-61                                                                                         
+  location.ts            |     100 |      100 |     100 |     100 |                                                                                                     
+  privacy.ts             |      90 |     86.2 |     100 |     100 | 11,23,46,61                                                                                         
   ratings.ts             |     100 |      100 |     100 |     100 |                                                                                                     
 -------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------
 
-Test Suites: 26 passed, 26 total
-Tests:       137 passed, 137 total
+Test Suites: 28 passed, 28 total
+Tests:       144 passed, 144 total
 Snapshots:   0 total
-Time:        26.301 s
+Time:        37.042 s
 Ran all test suites.

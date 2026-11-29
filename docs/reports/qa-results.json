@@ -1,13 +1,14 @@
 {
-  "generatedAt": "2026-11-25T19:05:00Z",
+  "generatedAt": "2026-11-29T08:57:00Z",
   "branch": "feat/prd-v2-hardening",
-  "testProject": "BLOCKED (no separate TEST Supabase credentials in .env.test/.env.app.test)",
+  "testProject": "BLOCKED (skipped per owner instruction; no separate TEST Supabase credentials)",
   "checks": {
     "tsc": { "exitCode": 0, "errors": 0 },
-    "eslint": { "exitCode": 0, "errors": 0, "warnings": 376 },
+    "eslint": { "exitCode": 0, "errors": 0, "warnings": 554 },
     "jest": { "exitCode": 0, "suitesPassed": 28, "suitesTotal": 28, "testsPassed": 144, "testsTotal": 144 },
-    "expoDoctor": { "exitCode": 0, "checksPassed": 20, "checksTotal": 20 },
-    "secretScan": { "exitCode": 0, "filesScanned": 211 },
+    "expoDoctor": { "exitCode": 0, "checksPassed": 19, "checksTotal": 20, "note": "8 packages have minor/patch updates to SDK 58.1.0" },
+    "secretScan": { "exitCode": 0, "filesScanned": 242 },
+    "npmCiDryRun": { "exitCode": 0 },
     "expoExportAndroid": { "exitCode": 0 },
     "expoExportWeb": { "exitCode": 0 },
     "playwrightWebDemo": { "exitCode": 0, "passed": 2, "failed": 0, "axeAuthViolations": 2, "axeHomeViolations": 2 },
@@ -15,13 +16,13 @@
     "backendSmoke": { "status": "BLOCKED", "reason": "Missing separate TEST Supabase credentials in .env.test/.env.app.test" }
   },
   "featureMatrix": {
-    "onPressHandlers": 187,
-    "matrixRows": 187
+    "onPressHandlers": 192,
+    "matrixRows": 192
   },
   "findingsBySeverity": {
     "S0": 0,
     "S1": 2,
-    "S2": 5,
-    "S3": 3
+    "S2": 4,
+    "S3": 4
   }
 }

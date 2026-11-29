@@ -14,18 +14,18 @@
   - Bundle Exports (`expo export` Android & Web): **2/2 PASS (100%)**
   - Web E2E + Axe (Playwright Demo Mode): **2/2 PASS** (captured 7 screenshots; identified 2 Axe accessibility rules and 1 missing `testID`)
   - Live TEST Supabase Integration / Smoke: **BLOCKED** (missing separate `khidmat-test` `.env.test` / `.env.app.test`)
-- **Counts by Severity:** `S0: 0` (LinkingContext crash fixed in `d5f654b` / `7c082c8`) · `S1: 2` · `S2: 5` · `S3: 3`
+- **Counts by Severity:** `S0: 0` (LinkingContext crash fixed in `d5f654b` / `7c082c8`) · `S1: 2` · `S2: 4` · `S3: 4`
 - **Top 10 Risks:**
   1. **S1:** Live TEST Supabase DB (`khidmat-test`) not provisioned/verified yet (`test-integration.js`, `smoke-test.js`, `0013–0017` push blocked).
   2. **S1:** Provider KYC document upload UI (CNIC front/back) does not exist yet (deferred until after GATE-A).
   3. **S2:** `agent-server/src/app.ts:142` interpolates `req.body.model` directly into Gemini URL path without allowlist/regex validation.
   4. **S2:** `AuthContext.tsx:114` `getSession().then(...)` has no `.catch(...)` handler and `fetchProfile` can run twice on startup (`getSession` + `onAuthStateChange`).
-  5. **S2:** `CustomerHome.tsx` is missing documented `testID`s (`home-greeting`, `home-search-input`) listed in `docs/ui/TESTIDS.md`.
-  6. **S2:** Axe accessibility audit flagged `color-contrast` (serious) and `region` (moderate) on Auth and Customer Home web views.
-  7. **S2:** `agent-server/src/app.ts` uses `express-rate-limit` without `app.set('trust proxy', 1)` for reverse-proxy deployments.
+  5. **S2:** Axe accessibility audit flagged `color-contrast` (serious) and `region` (moderate) on Auth and Customer Home web views.
+  6. **S2:** `agent-server/src/app.ts` uses `express-rate-limit` without `app.set('trust proxy', 1)` for reverse-proxy deployments.
+  7. **S3:** `npx expo-doctor` reports 19/20 passed (8 Expo SDK packages have minor/patch updates from `58.0.26` to `58.1.0`).
   8. **S3:** `npm audit --omit=dev` has 3 remaining moderate CLI advisories (`minimatch` in `@expo/fingerprint`; patching requires breaking downgrade to Expo 52).
   9. **S3:** 3 non-`SECURITY DEFINER` trigger functions in `0014_rls_hardening.sql` omit explicit `SET search_path = public`.
-  10. **S3:** 376 ESLint warnings remain (mostly Prettier formatting + unused imports, 0 errors).
+  10. **S3:** 554 ESLint warnings remain (mostly Prettier formatting + unused imports, 0 errors).
 
 ---
 
@@ -61,7 +61,7 @@
 
 ## 4. Feature Matrix Results
 - Full auto-generated & reconciled matrix: [FEATURE_MATRIX.md](file:///D:/dev-stuff/khidmat_app-main/docs/qa/FEATURE_MATRIX.md)
-- **Reconciliation:** **187 `onPress` handlers found, 187 handler rows in matrix** across **25 route files** in `app/`.
+- **Reconciliation:** **192 `onPress` handlers found, 192 handler rows in matrix** across **25 route files** in `app/`.
 
 ---
 
@@ -151,7 +151,8 @@
 ---
 
 ## 13. Appendix
-- **File Inventory:** `docs/reports/qa-logs/phase1.txt` (187 `onPress` handlers, 25 routes).
+- **File Inventory:** `docs/reports/qa-logs/phase1.txt` & `phase1-onpress.txt` (192 `onPress` handlers, 25 routes).
 - **DB Sanity:** **BLOCKED** (no separate `khidmat-test` credentials).
-- **Screenshots (`docs/qa/screens/`):** `01-auth-login.png`, `02-auth-signup-provider.png`, `03-customer-home.png`, `04-categories.png`, `05-providers.png`, `06-privacy.png`, `07-admin-guard.png`.
+- **Screenshots (`docs/qa/screens/`):** `01-auth-login.png`, `02-auth-signup-provider.png`, `03-customer-home.png`, `04-categories.png`, `05-providers.png`, `06-privacy.png`, `07-admin-guard.png`, `08-ai-chatbot.png`, `09-profile-theme-font.png`, `10-matching-exit.png`.
 - **QA Cleanup:** No real cloud QA users created (Demo Mode in-memory only).
+

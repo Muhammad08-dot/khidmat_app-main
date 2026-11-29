@@ -40,7 +40,7 @@ test.describe('Khidmat Web E2E (Demo Mode — No DB)', () => {
     await page.getByTestId('auth-password-input').fill('123456');
     await page.getByTestId('auth-login-button').click();
 
-    await page.getByText('Assalamu Alaikum').waitFor({ timeout: 30000 });
+    await page.getByTestId('home-greeting').waitFor({ timeout: 30000 });
     const hasHomeGreetingTestId = (await page.locator('[data-testid="home-greeting"]').count()) > 0;
     console.log('HAS_HOME_GREETING_TESTID:', hasHomeGreetingTestId);
     const axeHome = await new AxeBuilder({ page }).analyze();
@@ -50,6 +50,11 @@ test.describe('Khidmat Web E2E (Demo Mode — No DB)', () => {
       axeHome.violations.map((v) => `${v.id}(${v.impact})`).join(', ')
     );
     await page.screenshot({ path: path.join(SCREEN_DIR, '03-customer-home.png'), fullPage: true });
+
+    // Open Home AI Chatbot Card & verify greeting
+    await page.getByTestId('home-ai-chatbot-card').click();
+    await page.getByText('Khidmat AI Assistant', { exact: true }).waitFor({ timeout: 10000 });
+    await page.screenshot({ path: path.join(SCREEN_DIR, '08-ai-chatbot.png'), fullPage: true });
     expect(errors).toEqual([]);
   });
 
@@ -62,11 +67,29 @@ test.describe('Khidmat Web E2E (Demo Mode — No DB)', () => {
     await page.getByTestId('auth-email-input').fill('demo@khidmat.app');
     await page.getByTestId('auth-password-input').fill('123456');
     await page.getByTestId('auth-login-button').click();
-    await page.getByText('Assalamu Alaikum').waitFor({ timeout: 30000 });
+    await page.getByTestId('home-greeting').waitFor({ timeout: 30000 });
 
-    // Search input (by placeholder since home-search-input testID is missing)
-    const search = page.getByPlaceholder(/Search electrician/i);
+    // Search input
+    const search = page.getByTestId('home-search-input');
     await search.fill('Electrician');
+
+    // Profile: navigate via Location pill (keeps in-memory Demo session) -> Theme & Font Size controls
+    await page.getByTestId('home-location-pill').click();
+    await page.waitForSelector('[data-testid="theme-dark"]', { timeout: 15000 });
+    await page.getByTestId('theme-dark').click();
+    await page.getByTestId('font-large').click();
+    await page.screenshot({ path: path.join(SCREEN_DIR, '09-profile-theme-font.png'), fullPage: true });
+    await page.getByTestId('theme-light').click();
+    await page.getByTestId('font-normal').click();
+
+    // Navigate back Home and open Matching screen via search submit
+    await page.getByRole('tab', { name: 'Home' }).click();
+    await page.getByTestId('home-greeting').waitFor({ timeout: 15000 });
+    await page.getByTestId('home-search-input').fill('Mechanic');
+    await page.getByTestId('home-search-input').press('Enter');
+    await page.waitForSelector('[data-testid="matching-back-button"]', { timeout: 15000 });
+    await page.screenshot({ path: path.join(SCREEN_DIR, '10-matching-exit.png'), fullPage: true });
+    await page.getByTestId('matching-back-button').click();
 
     // Navigate to Categories, Providers, Legal pages
     await page.goto('/categories', { waitUntil: 'domcontentloaded' });
