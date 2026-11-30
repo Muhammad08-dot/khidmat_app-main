@@ -167,7 +167,7 @@ export default function AuthScreen() {
     setLoading(true);
     try {
       await signIn(email, password);
-      router.replace('/');
+      router.replace('/welcome' as any);
     } catch (err: any) {
       const m = err.message || '';
       let friendly = err.message || 'An error occurred during authentication.';
