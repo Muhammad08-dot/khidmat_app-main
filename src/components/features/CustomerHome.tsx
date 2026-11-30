@@ -24,6 +24,12 @@ import {
   ChevronRight,
   Clock,
   Bot,
+  Bug,
+  Eye,
+  Truck,
+  Sprout,
+  Flame,
+  Sun,
 } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@/src/context/AuthContext';
@@ -52,6 +58,12 @@ export const CATEGORIES: Category[] = [
   { name: 'House Cleaner', priceFrom: 'From PKR 999', icon: Sparkles, color: '#059669', bgColor: '#D1FAE5' },
   { name: 'Appliance Repair', priceFrom: 'From PKR 650', icon: Settings, color: '#4B5563', bgColor: '#F3F4F6' },
   { name: 'Mechanic', priceFrom: 'From PKR 800', icon: Car, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'Pest Control', priceFrom: 'From PKR 1,500', icon: Bug, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'CCTV Technician', priceFrom: 'From PKR 1,200', icon: Eye, color: '#0284C7', bgColor: '#E0F2FE' },
+  { name: 'Solar & UPS', priceFrom: 'From PKR 1,500', icon: Sun, color: '#D97706', bgColor: '#FEF3C7' },
+  { name: 'Movers & Packers', priceFrom: 'From PKR 3,500', icon: Truck, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'Gardener', priceFrom: 'From PKR 600', icon: Sprout, color: '#059669', bgColor: '#D1FAE5' },
+  { name: 'Welder', priceFrom: 'From PKR 900', icon: Flame, color: '#EA580C', bgColor: '#FFEDD5' },
 ];
 
 const TOP_RATED_PROVIDERS = [
