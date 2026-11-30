@@ -90,6 +90,7 @@ jest.mock('@/src/services/supabase/legacy', () => ({
 }));
 
 jest.mock('@/src/hooks/useSupabase', () => ({
+  useProviders: () => ({ data: [] }),
   useBookings: () => ({
     data: [
       {

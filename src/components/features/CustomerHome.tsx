@@ -35,6 +35,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@/src/context/AuthContext';
 import { usePreferences } from '@/src/context/PreferencesContext';
+import { useBookings, useProviders } from '@/src/hooks/useSupabase';
 import { getCurrentCoords } from '@/src/utils/geolocation';
 import { ProviderCard } from '@/src/components/ui/ProviderCard';
 import { Badge } from '@/src/components/ui/Badge';
@@ -103,11 +104,21 @@ const TOP_RATED_PROVIDERS = [
 
 export const CustomerHome: React.FC = () => {
   const router = useRouter();
-  const { userProfile, updateProfile } = useAuth();
+  const { user, userProfile, updateProfile } = useAuth();
   const { isDark, scaled } = usePreferences();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const rtl = isRTL();
+
+  const { data: bookingsData = [] } = useBookings(user?.id, 'customer');
+  const { data: providersData = [] } = useProviders('');
+
+  const activeBooking = (bookingsData as any[]).find(
+    (b) => b.status === 'pending' || b.status === 'confirmed' || b.status === 'in_progress'
+  );
+  const topProviders = [...(providersData as any[])]
+    .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
+    .slice(0, 5);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [focused, setFocused] = useState(false);
@@ -326,39 +337,50 @@ export const CustomerHome: React.FC = () => {
           </View>
         </View>
 
-        {/* ================= RECENT BOOKING STRIP ================= */}
-        <View
-          testID="home-recent-activity"
-          style={{
-            backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
-            borderColor: isDark ? '#2A3530' : '#E5E7EB',
-          }}
-          className="mb-6 rounded-2xl border p-4 shadow-xs"
-        >
-          <View className="flex-row items-center justify-between mb-2">
-            <View className="flex-row items-center gap-2">
-              <Clock size={15} color={isDark ? '#34D399' : colors.primary} />
-              <Text style={{ fontSize: scaled(12), color: isDark ? '#F3F4F6' : '#111827' }} className="font-bold">
-                Recent Activity
-              </Text>
-            </View>
-            <Badge label="In Progress" variant="warning" />
-          </View>
-          <Text style={{ fontSize: scaled(14), color: isDark ? '#E5E7EB' : '#1F2937' }} className="font-semibold">
-            Electrical Wiring & Switchboard Repair
-          </Text>
-          <Text style={{ fontSize: scaled(12), color: isDark ? '#9CA3AF' : '#6B7280' }} className="mt-0.5">
-            Provider on the way • ETA 18 mins
-          </Text>
-          <Pressable
-            onPress={() => router.push('/bookings')}
-            style={{ borderTopColor: isDark ? '#2A3530' : '#F3F4F6' }}
-            className="mt-3 pt-2.5 border-t flex-row items-center justify-between active:opacity-75"
+        {/* ================= RECENT BOOKING STRIP (LIVE SUPABASE) ================= */}
+        {activeBooking ? (
+          <View
+            testID="home-recent-activity"
+            style={{
+              backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+              borderColor: isDark ? '#2A3530' : '#E2E8F0',
+            }}
+            className="mb-6 rounded-2xl border p-4 shadow-xs"
           >
-            <Text className="text-xs font-semibold text-emerald-600">Track Live Status</Text>
-            <ChevronRight size={14} color={isDark ? '#34D399' : colors.primary} />
-          </Pressable>
-        </View>
+            <View className="flex-row items-center justify-between mb-2">
+              <View className="flex-row items-center gap-2">
+                <Clock size={15} color={isDark ? '#34D399' : colors.primary} />
+                <Text style={{ fontSize: scaled(12), color: isDark ? '#F3F4F6' : '#0F172A' }} className="font-bold">
+                  Recent Activity
+                </Text>
+              </View>
+              <Badge
+                label={
+                  activeBooking.status === 'in_progress'
+                    ? 'In Progress'
+                    : activeBooking.status === 'confirmed'
+                    ? 'Confirmed'
+                    : 'Pending'
+                }
+                variant={activeBooking.status === 'confirmed' ? 'success' : 'warning'}
+              />
+            </View>
+            <Text style={{ fontSize: scaled(14), color: isDark ? '#E5E7EB' : '#0F172A' }} className="font-semibold">
+              {activeBooking.providerCategory || 'Service Booking'} • {activeBooking.providerName || 'Ustad'}
+            </Text>
+            <Text style={{ fontSize: scaled(12), color: isDark ? '#9CA3AF' : '#64748B' }} className="mt-0.5">
+              {activeBooking.date} • {activeBooking.timeSlot}
+            </Text>
+            <Pressable
+              onPress={() => router.push('/bookings')}
+              style={{ borderTopColor: isDark ? '#2A3530' : '#F1F5F9' }}
+              className="mt-3 pt-2.5 border-t flex-row items-center justify-between active:opacity-75"
+            >
+              <Text className="text-xs font-semibold text-primary">Track Live Status</Text>
+              <ChevronRight size={14} color={isDark ? '#34D399' : colors.primary} />
+            </Pressable>
+          </View>
+        ) : null}
 
         {/* ================= CATEGORIES (SLEEK TILES) ================= */}
         <View className="mb-6">
@@ -428,23 +450,41 @@ export const CustomerHome: React.FC = () => {
             </Pressable>
           </View>
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {TOP_RATED_PROVIDERS.map((prov) => (
-              <View key={prov.id} style={{ width: 290, marginRight: 12 }}>
-                <ProviderCard
-                  id={prov.id}
-                  name={prov.name}
-                  category={prov.category}
-                  rating={prov.rating}
-                  totalJobs={prov.totalJobs}
-                  basePrice={prov.basePrice}
-                  tier={prov.tier}
-                  photoUrl={prov.photoURL}
-                  onPress={() => router.push(`/provider/${prov.id}`)}
-                />
-              </View>
-            ))}
-          </ScrollView>
+          {topProviders.length > 0 ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              {topProviders.map((prov: any) => {
+                const pid = prov.userId || prov.id;
+                return (
+                  <View key={pid} style={{ width: 290, marginRight: 12 }}>
+                    <ProviderCard
+                      id={pid}
+                      name={prov.name}
+                      category={prov.category || 'Service Pro'}
+                      rating={prov.rating ?? 5.0}
+                      totalJobs={prov.totalJobs ?? 0}
+                      basePrice={prov.basePrice ?? 500}
+                      tier={prov.tier || 'Bronze'}
+                      photoUrl={prov.photoURL}
+                      onPress={() => router.push(`/provider/${pid}`)}
+                    />
+                  </View>
+                );
+              })}
+            </ScrollView>
+          ) : (
+            <Pressable
+              onPress={() => router.push('/providers')}
+              style={{
+                backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+                borderColor: isDark ? '#2A3530' : '#E2E8F0',
+              }}
+              className="rounded-2xl border p-4 items-center justify-center"
+            >
+              <Text style={{ fontSize: scaled(13), color: isDark ? '#CBD5E1' : '#475569' }} className="font-medium">
+                Tap to explore verified providers in {city}
+              </Text>
+            </Pressable>
+          )}
         </View>
 
         {/* ================= SAFETY & TRUST BANNER ================= */}
