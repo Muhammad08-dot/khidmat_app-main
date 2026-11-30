@@ -5,6 +5,7 @@ import {
   TextInput,
   Pressable,
   ScrollView,
+  Image,
   useWindowDimensions,
 } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -44,26 +45,27 @@ import { isRTL } from '@/src/i18n';
 interface Category {
   name: string;
   priceFrom: string;
+  image: string;
   icon: typeof Zap;
   color: string;
   bgColor: string;
 }
 
 export const CATEGORIES: Category[] = [
-  { name: 'Electrician', priceFrom: 'From PKR 600', icon: Zap, color: '#0F766E', bgColor: '#ECFDF5' },
-  { name: 'Plumber', priceFrom: 'From PKR 500', icon: Droplet, color: '#0F766E', bgColor: '#ECFDF5' },
-  { name: 'Carpenter', priceFrom: 'From PKR 700', icon: Hammer, color: '#D97706', bgColor: '#FEF3C7' },
-  { name: 'Painter', priceFrom: 'From PKR 850', icon: Paintbrush, color: '#DC2626', bgColor: '#FEE2E2' },
-  { name: 'AC Technician', priceFrom: 'From PKR 1,200', icon: Snowflake, color: '#0284C7', bgColor: '#E0F2FE' },
-  { name: 'House Cleaner', priceFrom: 'From PKR 999', icon: Sparkles, color: '#059669', bgColor: '#D1FAE5' },
-  { name: 'Appliance Repair', priceFrom: 'From PKR 650', icon: Settings, color: '#4B5563', bgColor: '#F3F4F6' },
-  { name: 'Mechanic', priceFrom: 'From PKR 800', icon: Car, color: '#0F766E', bgColor: '#ECFDF5' },
-  { name: 'Pest Control', priceFrom: 'From PKR 1,500', icon: Bug, color: '#0F766E', bgColor: '#ECFDF5' },
-  { name: 'CCTV Technician', priceFrom: 'From PKR 1,200', icon: Eye, color: '#0284C7', bgColor: '#E0F2FE' },
-  { name: 'Solar & UPS', priceFrom: 'From PKR 1,500', icon: Sun, color: '#D97706', bgColor: '#FEF3C7' },
-  { name: 'Movers & Packers', priceFrom: 'From PKR 3,500', icon: Truck, color: '#0F766E', bgColor: '#ECFDF5' },
-  { name: 'Gardener', priceFrom: 'From PKR 600', icon: Sprout, color: '#059669', bgColor: '#D1FAE5' },
-  { name: 'Welder', priceFrom: 'From PKR 900', icon: Flame, color: '#EA580C', bgColor: '#FFEDD5' },
+  { name: 'Electrician', priceFrom: 'From PKR 600', image: 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=240&auto=format&fit=crop&q=80', icon: Zap, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'Plumber', priceFrom: 'From PKR 500', image: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=240&auto=format&fit=crop&q=80', icon: Droplet, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'Carpenter', priceFrom: 'From PKR 700', image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=240&auto=format&fit=crop&q=80', icon: Hammer, color: '#D97706', bgColor: '#FEF3C7' },
+  { name: 'Painter', priceFrom: 'From PKR 850', image: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=240&auto=format&fit=crop&q=80', icon: Paintbrush, color: '#DC2626', bgColor: '#FEE2E2' },
+  { name: 'AC Technician', priceFrom: 'From PKR 1,200', image: 'https://images.unsplash.com/photo-1631545806609-35d4ae440431?w=240&auto=format&fit=crop&q=80', icon: Snowflake, color: '#0284C7', bgColor: '#E0F2FE' },
+  { name: 'House Cleaner', priceFrom: 'From PKR 999', image: 'https://images.unsplash.com/photo-1581578731548-c64645cc6952?w=240&auto=format&fit=crop&q=80', icon: Sparkles, color: '#059669', bgColor: '#D1FAE5' },
+  { name: 'Appliance Repair', priceFrom: 'From PKR 650', image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=240&auto=format&fit=crop&q=80', icon: Settings, color: '#4B5563', bgColor: '#F3F4F6' },
+  { name: 'Mechanic', priceFrom: 'From PKR 800', image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=240&auto=format&fit=crop&q=80', icon: Car, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'Pest Control', priceFrom: 'From PKR 1,500', image: 'https://images.unsplash.com/photo-1632935191446-6792154eb4a0?w=240&auto=format&fit=crop&q=80', icon: Bug, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'CCTV Technician', priceFrom: 'From PKR 1,200', image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=240&auto=format&fit=crop&q=80', icon: Eye, color: '#0284C7', bgColor: '#E0F2FE' },
+  { name: 'Solar & UPS', priceFrom: 'From PKR 1,500', image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=240&auto=format&fit=crop&q=80', icon: Sun, color: '#D97706', bgColor: '#FEF3C7' },
+  { name: 'Movers & Packers', priceFrom: 'From PKR 3,500', image: 'https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=240&auto=format&fit=crop&q=80', icon: Truck, color: '#0F766E', bgColor: '#ECFDF5' },
+  { name: 'Gardener', priceFrom: 'From PKR 600', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=240&auto=format&fit=crop&q=80', icon: Sprout, color: '#059669', bgColor: '#D1FAE5' },
+  { name: 'Welder', priceFrom: 'From PKR 900', image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=240&auto=format&fit=crop&q=80', icon: Flame, color: '#EA580C', bgColor: '#FFEDD5' },
 ];
 
 const TOP_RATED_PROVIDERS = [
@@ -75,6 +77,7 @@ const TOP_RATED_PROVIDERS = [
     totalJobs: 142,
     basePrice: 800,
     tier: 'Platinum' as const,
+    photoURL: 'https://images.unsplash.com/photo-1581578731548-c64645cc6952?w=300&auto=format&fit=crop&q=80',
   },
   {
     id: 'prov-2',
@@ -84,6 +87,7 @@ const TOP_RATED_PROVIDERS = [
     totalJobs: 98,
     basePrice: 700,
     tier: 'Gold' as const,
+    photoURL: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=300&auto=format&fit=crop&q=80',
   },
   {
     id: 'prov-3',
@@ -93,6 +97,7 @@ const TOP_RATED_PROVIDERS = [
     totalJobs: 116,
     basePrice: 1200,
     tier: 'Platinum' as const,
+    photoURL: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=300&auto=format&fit=crop&q=80',
   },
 ];
 
@@ -380,12 +385,11 @@ export const CustomerHome: React.FC = () => {
                   }}
                   className="p-3.5 rounded-2xl border flex-row items-center gap-3 shadow-xs active:opacity-80"
                 >
-                  <View
-                    style={{ backgroundColor: cat.bgColor }}
-                    className="w-10 h-10 rounded-xl items-center justify-center"
-                  >
-                    <IconCmp size={20} color={cat.color} />
-                  </View>
+                  <Image
+                    source={{ uri: cat.image }}
+                    style={{ width: 48, height: 48, borderRadius: 12, backgroundColor: cat.bgColor }}
+                    resizeMode="cover"
+                  />
                   <View className="flex-1">
                     <Text
                       numberOfLines={1}
@@ -435,6 +439,7 @@ export const CustomerHome: React.FC = () => {
                   totalJobs={prov.totalJobs}
                   basePrice={prov.basePrice}
                   tier={prov.tier}
+                  photoUrl={prov.photoURL}
                   onPress={() => router.push(`/provider/${prov.id}`)}
                 />
               </View>
