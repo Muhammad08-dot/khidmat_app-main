@@ -204,7 +204,7 @@ export function createApp(customConfig?: {
           res.status(503).json({ error: 'GEMINI_API_KEY not configured on server' });
           return;
         }
-        const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+        const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
         const prompt = `You are the Support Chatbot Agent for "Khidmat", an on-demand home services marketplace in Pakistan.
 User name: ${userName || 'Guest'}.
 Khidmat features: 21 local service categories (Electrician, Plumber, AC Technician, Mechanic, etc.), Cash on Delivery (COD), travel fee Rs 100 base + Rs 20/km, real-time chat, Bronze-Platinum tiers.
