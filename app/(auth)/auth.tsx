@@ -63,8 +63,6 @@ export default function AuthScreen() {
     signIn,
     signUp,
     sendPasswordReset,
-    sendPhoneOtp,
-    verifyPhoneOtp,
     signInWithGoogle,
     signInWithFacebook,
   } = useAuth();
@@ -73,9 +71,6 @@ export default function AuthScreen() {
   const showDemoLogin = isDemoLoginEnabled();
 
   const [isLogin, setIsLogin] = useState(true);
-  const [loginMethod, setLoginMethod] = useState<'email' | 'phone'>('email');
-  const [otpSent, setOtpSent] = useState(false);
-  const [otpCode, setOtpCode] = useState('');
   const [signupStep, setSignupStep] = useState(0); // 0: Credentials, 1: Location/Trade, 2: Review
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -254,45 +249,6 @@ export default function AuthScreen() {
     }
   };
 
-  const handleSendPhoneOtp = async () => {
-    setError(null);
-    setNotice(null);
-    const cleanPhone = phone.startsWith('0') ? phone.slice(1) : phone;
-    if (cleanPhone.length < 10) {
-      setError('Please enter a valid Pakistani phone number (e.g. 3001234567).');
-      return;
-    }
-    setLoading(true);
-    try {
-      await sendPhoneOtp(`+92${cleanPhone}`);
-      setOtpSent(true);
-      setNotice(`OTP code sent to +92${cleanPhone}`);
-    } catch (err: any) {
-      setError(err.message || 'Could not send OTP. Ensure Phone SMS provider is enabled in Supabase.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleVerifyPhoneOtp = async () => {
-    setError(null);
-    setNotice(null);
-    const cleanPhone = phone.startsWith('0') ? phone.slice(1) : phone;
-    if (!otpCode.trim() || otpCode.trim().length < 4) {
-      setError('Please enter the 6-digit OTP code.');
-      return;
-    }
-    setLoading(true);
-    try {
-      await verifyPhoneOtp(`+92${cleanPhone}`, otpCode.trim());
-      router.replace('/');
-    } catch (err: any) {
-      setError(err.message || 'Invalid or expired OTP code.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleForgotPassword = async () => {
     setError(null);
     setNotice(null);
@@ -391,163 +347,51 @@ export default function AuthScreen() {
             {isLogin ? (
               /* ==================== LOGIN SCREEN ==================== */
               <View>
-                {/* Login Method Pills: Email | Phone */}
-                <View className="mb-4 flex-row rounded-2xl bg-slate-100 p-1">
-                  <Pressable
-                    testID="auth-method-email"
-                    onPress={() => {
-                      setLoginMethod('email');
-                      setError(null);
-                      setNotice(null);
-                    }}
-                    className={`flex-1 flex-row items-center justify-center gap-1.5 rounded-xl py-2 ${
-                      loginMethod === 'email' ? 'bg-white shadow-xs' : ''
-                    }`}
-                  >
-                    <Mail size={14} color={loginMethod === 'email' ? BRAND.primary : BRAND.muted} />
-                    <Text
-                      className={`text-xs font-semibold ${
-                        loginMethod === 'email' ? 'text-primary' : 'text-gray-500'
-                      }`}
-                    >
-                      Email
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    testID="auth-method-phone"
-                    onPress={() => {
-                      setLoginMethod('phone');
-                      setError(null);
-                      setNotice(null);
-                    }}
-                    className={`flex-1 flex-row items-center justify-center gap-1.5 rounded-xl py-2 ${
-                      loginMethod === 'phone' ? 'bg-white shadow-xs' : ''
-                    }`}
-                  >
-                    <Phone size={14} color={loginMethod === 'phone' ? BRAND.primary : BRAND.muted} />
-                    <Text
-                      className={`text-xs font-semibold ${
-                        loginMethod === 'phone' ? 'text-primary' : 'text-gray-500'
-                      }`}
-                    >
-                      Phone OTP
-                    </Text>
-                  </Pressable>
-                </View>
+                <Input
+                  testID="auth-email-input"
+                  placeholder="Email address"
+                  value={email}
+                  onChangeText={setEmail}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoComplete="email"
+                  textContentType="emailAddress"
+                  containerClassName="mb-3"
+                  leadingIcon={<Mail size={16} color={BRAND.muted} />}
+                />
 
-                {loginMethod === 'email' ? (
-                  <>
-                    <Input
-                      testID="auth-email-input"
-                      placeholder="Email address"
-                      value={email}
-                      onChangeText={setEmail}
-                      keyboardType="email-address"
-                      autoCapitalize="none"
-                      autoComplete="email"
-                      textContentType="emailAddress"
-                      containerClassName="mb-3"
-                      leadingIcon={<Mail size={16} color={BRAND.muted} />}
-                    />
+                <Input
+                  testID="auth-password-input"
+                  placeholder="Password"
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry={!showLoginPassword}
+                  showPasswordToggle
+                  isPasswordVisible={showLoginPassword}
+                  onTogglePassword={() => setShowLoginPassword(!showLoginPassword)}
+                  autoComplete="current-password"
+                  textContentType="password"
+                  containerClassName="mb-2"
+                  leadingIcon={<Lock size={16} color={BRAND.muted} />}
+                />
 
-                    <Input
-                      testID="auth-password-input"
-                      placeholder="Password"
-                      value={password}
-                      onChangeText={setPassword}
-                      secureTextEntry={!showLoginPassword}
-                      showPasswordToggle
-                      isPasswordVisible={showLoginPassword}
-                      onTogglePassword={() => setShowLoginPassword(!showLoginPassword)}
-                      autoComplete="current-password"
-                      textContentType="password"
-                      containerClassName="mb-2"
-                      leadingIcon={<Lock size={16} color={BRAND.muted} />}
-                    />
+                <Pressable
+                  testID="auth-forgot-password"
+                  onPress={handleForgotPassword}
+                  className="mb-4 self-end"
+                >
+                  <Text className="text-xs font-semibold text-primary">
+                    Forgot password?
+                  </Text>
+                </Pressable>
 
-                    <Pressable
-                      testID="auth-forgot-password"
-                      onPress={handleForgotPassword}
-                      className="mb-4 self-end"
-                    >
-                      <Text className="text-xs font-semibold text-primary">
-                        Forgot password?
-                      </Text>
-                    </Pressable>
-
-                    <Button
-                      testID="auth-login-button"
-                      title="Sign in"
-                      onPress={handleLoginSubmit}
-                      loading={loading}
-                      fullWidth
-                    />
-                  </>
-                ) : (
-                  <>
-                    <View
-                      style={PHONE_CONTAINER_STYLE}
-                      className="mb-3 min-h-[52px] flex-row items-center rounded-xl bg-white px-3.5 border border-border"
-                    >
-                      <Phone size={16} color={BRAND.muted} />
-                      <Text
-                        style={PHONE_TEXT_STYLE}
-                        className="ml-2.5 mr-2 border-r border-gray-200 pr-2 text-xs font-bold text-gray-700"
-                      >
-                        +92
-                      </Text>
-                      <TextInput
-                        testID="auth-phone-input"
-                        placeholder="3001234567"
-                        placeholderTextColor="#9CA3AF"
-                        value={phone}
-                        onChangeText={(t) => setPhone(t.replace(/\D/g, ''))}
-                        keyboardType="phone-pad"
-                        maxLength={10}
-                        autoComplete="tel"
-                        textContentType="telephoneNumber"
-                        underlineColorAndroid="transparent"
-                        style={PHONE_TEXT_STYLE}
-                        className="flex-1 py-3 text-sm text-gray-900 border-0"
-                      />
-                    </View>
-
-                    {otpSent && (
-                      <Input
-                        testID="auth-otp-input"
-                        placeholder="Enter 6-digit OTP code"
-                        value={otpCode}
-                        onChangeText={(t) => setOtpCode(t.replace(/\D/g, ''))}
-                        keyboardType="number-pad"
-                        maxLength={6}
-                        containerClassName="mb-3"
-                        leadingIcon={<Lock size={16} color={BRAND.muted} />}
-                      />
-                    )}
-
-                    <Button
-                      testID="auth-phone-submit-button"
-                      title={otpSent ? 'Verify & Sign in' : 'Send OTP Code'}
-                      onPress={otpSent ? handleVerifyPhoneOtp : handleSendPhoneOtp}
-                      loading={loading}
-                      fullWidth
-                    />
-
-                    {otpSent && (
-                      <Pressable
-                        onPress={() => {
-                          setOtpSent(false);
-                          setOtpCode('');
-                        }}
-                        className="mt-3 self-center"
-                      >
-                        <Text className="text-xs font-semibold text-primary">
-                          Change phone number
-                        </Text>
-                      </Pressable>
-                    )}
-                  </>
-                )}
+                <Button
+                  testID="auth-login-button"
+                  title="Sign in"
+                  onPress={handleLoginSubmit}
+                  loading={loading}
+                  fullWidth
+                />
               </View>
             ) : (
               /* ==================== MULTI-STEP SIGNUP SCREEN ==================== */
