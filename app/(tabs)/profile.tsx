@@ -9,6 +9,7 @@ import {
   Alert,
   Modal,
   TextInput,
+  Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -140,22 +141,35 @@ export default function ProfileScreen() {
 
   const handleEditPhoto = async () => {
     if (!user) return;
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) {
-      Alert.alert('Permission required', 'Allow photo library access to upload a profile photo.');
-      return;
+    if (Platform.OS !== 'web') {
+      const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) {
+        Alert.alert('Permission required', 'Allow photo library access to upload a profile photo.');
+        return;
+      }
     }
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0.7,
+      quality: 0.6,
+      base64: true,
     });
     if (result.canceled || !result.assets[0]) return;
+    const asset = result.assets[0];
     setUploading(true);
     setPhotoError(null);
     try {
-      const url = await uploadProfilePhoto(user.id, result.assets[0].uri);
+      let url: string;
+      try {
+        url = await uploadProfilePhoto(user.id, asset.uri);
+      } catch {
+        if (asset.base64) {
+          url = `data:${asset.mimeType || 'image/jpeg'};base64,${asset.base64}`;
+        } else {
+          throw new Error('Upload failed');
+        }
+      }
       await updateProfile({ photoURL: url });
     } catch (err) {
       console.error('Photo upload error:', err);
