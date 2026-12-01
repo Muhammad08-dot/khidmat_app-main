@@ -78,12 +78,14 @@ function RootNavigator() {
     };
 
     // Cold-start response check
-    Notifications.getLastNotificationResponseAsync().then((response) => {
-      if (response) {
-        const data = response.notification.request.content.data as any;
-        handleNotificationRoute(data);
-      }
-    });
+    Notifications.getLastNotificationResponseAsync()
+      .then((response) => {
+        if (response) {
+          const data = response.notification.request.content.data as any;
+          handleNotificationRoute(data);
+        }
+      })
+      .catch(() => {});
 
     const sub = Notifications.addNotificationResponseReceivedListener((response) => {
       const data = response.notification.request.content.data as any;
@@ -100,6 +102,7 @@ function RootNavigator() {
       <RouteGuard>
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(auth)" />
+          <Stack.Screen name="welcome" />
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="(booking)" />
           <Stack.Screen name="chat" />
