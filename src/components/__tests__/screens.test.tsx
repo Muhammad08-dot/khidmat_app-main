@@ -90,6 +90,7 @@ jest.mock('@/src/services/supabase/legacy', () => ({
 }));
 
 jest.mock('@/src/hooks/useSupabase', () => ({
+  useProviders: () => ({ data: [] }),
   useBookings: () => ({
     data: [
       {
@@ -151,7 +152,7 @@ describe('Redesigned Screens Component Render Tests (P2 / Item 5)', () => {
       expect(screen.getByTestId('auth-password-input')).toBeTruthy();
       expect(screen.getByTestId('auth-login-button')).toBeTruthy();
       expect(screen.getByTestId('auth-google-button')).toBeTruthy();
-      expect(screen.getByText('Welcome Back')).toBeTruthy();
+      expect(screen.getByText('Welcome back')).toBeTruthy();
     });
 
     test('renders CustomerHome screen in LTR mode', async () => {

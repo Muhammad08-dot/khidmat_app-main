@@ -1,0 +1,192 @@
+﻿app/(auth)/auth.tsx:365:                onPress={handleForgotPassword}
+app/(auth)/auth.tsx:376:                onPress={handleLoginSubmit}
+app/(auth)/auth.tsx:390:                onPress={handleGoogleSignIn}
+app/(auth)/auth.tsx:401:                  onPress={async () => {
+app/(auth)/auth.tsx:555:                    onPress={() => {
+app/(auth)/auth.tsx:584:                            onPress={() => setCategory(spec)}
+app/(auth)/auth.tsx:626:                      onPress={() => setSignupStep(0)}
+app/(auth)/auth.tsx:632:                      onPress={() => {
+app/(auth)/auth.tsx:645:                    <Pressable onPress={pickPhoto} className="relative">
+app/(auth)/auth.tsx:661:                    <Pressable onPress={pickPhoto} className="mt-2">
+app/(auth)/auth.tsx:706:                      onPress={() => setSignupStep(1)}
+app/(auth)/auth.tsx:712:                      onPress={handleSignupSubmit}
+app/(auth)/auth.tsx:725:            onPress={() => {
+app/(auth)/reset-password.tsx:119:            onPress={() => router.replace('/(auth)/auth')}
+app/(auth)/reset-password.tsx:158:          <Button title="Update Password" onPress={handleSubmit} loading={loading} />
+app/(booking)/booking.tsx:219:          onPress={() => router.back()}
+app/(booking)/booking.tsx:245:            onPress={() => router.back()}
+app/(booking)/booking.tsx:301:                  onPress={() => setSelectedDate(date.value)}
+app/(booking)/booking.tsx:332:                  onPress={() => setSelectedTimeSlot(slot)}
+app/(booking)/booking.tsx:401:          onPress={handleBookingConfirm}
+app/(booking)/matching.tsx:201:              onPress={() => router.replace('/')}
+app/(booking)/matching.tsx:220:          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+app/(booking)/matching.tsx:256:              onPress={handleFindProviders}
+app/(booking)/matching.tsx:314:          onPress={handleFindProviders}
+app/(booking)/track/[id].tsx:149:          onPress: () => void dialEmergencyNumber('15', 'Police Emergency', 'ہنگامی پولیس رابطہ'),
+app/(booking)/track/[id].tsx:154:          onPress: () => void dialEmergencyNumber('1122', 'Rescue 1122', 'ریسکیو 1122'),
+app/(booking)/track/[id].tsx:192:          onPress={() => router.back()}
+app/(booking)/track/[id].tsx:239:              onPress={handleCall}
+app/(booking)/track/[id].tsx:245:              onPress={handleChat}
+app/(booking)/track/[id].tsx:269:          onPress={handleEmergencySOS}
+app/(tabs)/bookings.tsx:397:            <Pressable key={tab} onPress={() => setActiveTab(tab)} className="pb-3">
+app/(tabs)/bookings.tsx:441:                onPress={() => void refetch()}
+app/(tabs)/bookings.tsx:461:                onPress={() => router.push('/')}
+app/(tabs)/bookings.tsx:586:                                  onPress={() => {
+app/(tabs)/bookings.tsx:605:                                onPress={() => handleRatingSubmit(b)}
+app/(tabs)/bookings.tsx:629:                            onPress={() =>
+app/(tabs)/bookings.tsx:651:                          onPress={() => router.push(`/chat?bookingId=${b.bookingId}`)}
+app/(tabs)/bookings.tsx:661:                          onPress={() => requestReschedule(b)}
+app/(tabs)/bookings.tsx:671:                          onPress={() => router.push(`/track/${b.bookingId}`)}
+app/(tabs)/bookings.tsx:681:                          onPress={() => requestCancel(b)}
+app/(tabs)/bookings.tsx:691:                            onPress={() => requestCancel(b)}
+app/(tabs)/bookings.tsx:697:                            onPress={() => handleUpdateStatus(b, 'confirmed')}
+app/(tabs)/bookings.tsx:709:                          onPress={() => handleUpdateStatus(b, 'in_progress')}
+app/(tabs)/bookings.tsx:718:                          onPress={() => handleUpdateStatus(b, 'completed')}
+app/(tabs)/bookings.tsx:733:                onPress={() => setPageLimit((prev) => prev + 10)}
+app/(tabs)/bookings.tsx:752:        <Pressable className="flex-1 bg-black/50" onPress={() => setCancellingBooking(null)}>
+app/(tabs)/bookings.tsx:756:              onPress={(e) => e.stopPropagation()}
+app/(tabs)/bookings.tsx:769:                    onPress={() => setCancelReason(r)}
+app/(tabs)/bookings.tsx:796:                  onPress={() => setCancellingBooking(null)}
+app/(tabs)/bookings.tsx:802:                  onPress={confirmCancel}
+app/(tabs)/bookings.tsx:825:        <Pressable className="flex-1 bg-black/50" onPress={() => setRescheduleBooking(null)}>
+app/(tabs)/bookings.tsx:829:              onPress={(e) => e.stopPropagation()}
+app/(tabs)/bookings.tsx:845:                    onPress={() => setReschedDate(d)}
+app/(tabs)/bookings.tsx:864:                    onPress={() => setReschedSlot(s)}
+app/(tabs)/bookings.tsx:881:                  onPress={() => setRescheduleBooking(null)}
+app/(tabs)/bookings.tsx:887:                  onPress={confirmReschedule}
+app/(tabs)/inbox.tsx:152:                  onPress={() => router.push(`/chat?bookingId=${convo.bookingId}`)}
+app/(tabs)/notifications.tsx:95:              onPress={() => handlePress(n)}
+app/(tabs)/profile.tsx:85:  onPress,
+app/(tabs)/profile.tsx:90:  onPress: () => void;
+app/(tabs)/profile.tsx:94:    <Pressable onPress={onPress} className="flex-row items-center justify-between py-3">
+app/(tabs)/profile.tsx:257:        onPress: async () => {
+app/(tabs)/profile.tsx:276:        onPress: async () => {
+app/(tabs)/profile.tsx:330:                onPress={handleEditPhoto}
+app/(tabs)/profile.tsx:387:                  onPress={handleModeSwitch}
+app/(tabs)/profile.tsx:451:                  onPress={() => handleSwitchLang('en')}
+app/(tabs)/profile.tsx:461:                  onPress={() => handleSwitchLang('ur')}
+app/(tabs)/profile.tsx:491:                    onPress={() => setThemeMode(mode)}
+app/(tabs)/profile.tsx:529:                    onPress={() => setFontPreset(item.id)}
+app/(tabs)/profile.tsx:549:              onPress={handleLogout}
+app/(tabs)/profile.tsx:562:            <LinkRow icon={Shield} label={t('nav_safety')} onPress={() => router.push('/safety')} />
+app/(tabs)/profile.tsx:567:              onPress={() => router.push('/privacy')}
+app/(tabs)/profile.tsx:570:            <LinkRow icon={Scale} label={t('nav_terms')} onPress={() => router.push('/terms')} />
+app/(tabs)/profile.tsx:577:                  onPress={() => router.push('/admin')}
+app/(tabs)/profile.tsx:586:              onPress={handleDeleteAccount}
+app/(tabs)/profile.tsx:598:                onPress={openAddAddr}
+app/(tabs)/profile.tsx:626:                    <Pressable onPress={() => openEditAddr(a)} className="p-1.5">
+app/(tabs)/profile.tsx:629:                    <Pressable onPress={() => removeAddr(a.id)} className="p-1.5">
+app/(tabs)/profile.tsx:722:                  onPress={() => router.push('/')}
+app/(tabs)/profile.tsx:735:                  onPress={() => router.push('/bookings')}
+app/(tabs)/profile.tsx:748:                  onPress={handleModeSwitch}
+app/(tabs)/profile.tsx:779:                onPress={() => setShowRegisterModal(false)}
+app/(tabs)/profile.tsx:823:              onPress={handleRegisterWorker}
+app/(tabs)/profile.tsx:842:        <Pressable className="flex-1 bg-black/50" onPress={() => setAddrModal(false)}>
+app/(tabs)/profile.tsx:846:              onPress={(e) => e.stopPropagation()}
+app/(tabs)/profile.tsx:857:                    onPress={() => setAddrLabel(l)}
+app/(tabs)/profile.tsx:884:                  onPress={() => setAddrModal(false)}
+app/(tabs)/profile.tsx:890:                  onPress={saveAddr}
+app/+not-found.tsx:41:          onPress={() => router.replace('/')}
+app/admin.tsx:139:        onPress={() => router.back()}
+app/admin.tsx:194:              onPress={() => setSection(tb.id)}
+app/admin.tsx:238:                      onPress={() => void handleOpenKycDoc((p as any).id_document_url)}
+app/admin.tsx:249:                      onPress={() => verifyMut.mutate({ id: p.id, status: 'verified' })}
+app/admin.tsx:256:                      onPress={() => verifyMut.mutate({ id: p.id, status: 'rejected' })}
+app/admin.tsx:305:                      onPress={() =>
+app/admin.tsx:316:                      onPress={() => delMut.mutate({ id: r.id, providerId: r.providerId })}
+app/admin.tsx:355:                    onPress={() => resolveReportMut.mutate({ id: rp.id, action: 'resolved' })}
+app/admin.tsx:362:                    onPress={() => resolveReportMut.mutate({ id: rp.id, action: 'dismissed' })}
+app/auth/callback.tsx:46:          onPress={() => router.replace("/(auth)/auth")}
+app/auth/complete-profile.tsx:55:              onPress={() => setRole("customer")}
+app/auth/complete-profile.tsx:63:              onPress={() => setRole("provider")}
+app/auth/complete-profile.tsx:92:            onPress={handleComplete}
+app/categories.tsx:101:            onPress={() => router.back()}
+app/categories.tsx:126:                onPress={() => router.push(`/matching?category=${encodeURIComponent(cat.name)}`)}
+app/chat.tsx:327:            onPress={() => router.push('/inbox')}
+app/chat.tsx:359:              onPress={() => router.push(`/track/${booking.bookingId}`)}
+app/chat.tsx:367:              onPress={() => Linking.openURL(`tel:${booking.customerPhone}`)}
+app/chat.tsx:374:            onPress={() => setShowReportModal(true)}
+app/chat.tsx:509:                  onPress={() => sendText(q)}
+app/chat.tsx:529:                onPress={handleSendMessage}
+app/chat.tsx:547:        <Pressable className="flex-1 bg-black/50" onPress={() => setShowReportModal(false)}>
+app/chat.tsx:551:              onPress={(e) => e.stopPropagation()}
+app/chat.tsx:558:                <Pressable onPress={() => setShowReportModal(false)} className="p-1">
+app/chat.tsx:568:                    onPress={() => setReportReason(r)}
+app/chat.tsx:597:                  onPress={() => setShowReportModal(false)}
+app/chat.tsx:603:                  onPress={handleSendReport}
+app/privacy.tsx:90:            onPress={() => router.back()}
+app/provider/[id].tsx:146:          onPress={() => router.back()}
+app/provider/[id].tsx:175:            onPress={() => router.back()}
+app/provider/[id].tsx:247:                  onPress={() => router.push(`/booking?providerId=${provider.userId}`)}
+app/provider/[id].tsx:263:                    onPress={handleNotifyWorker}
+app/provider/[id].tsx:285:                    onPress={() => router.push(`/booking?providerId=${provider.userId}`)}
+app/providers.tsx:239:            onPress={() => router.replace('/')}
+app/providers.tsx:303:                    onPress={() => router.push(`/provider/${p.userId}`)}
+app/providers.tsx:379:                              onPress={() => handleNotifyWorker(p)}
+app/safety.tsx:67:            onPress={() => router.back()}
+app/terms.tsx:84:            onPress={() => router.back()}
+src/components/features/CustomerHome.tsx:149:              onPress={() => router.push('/profile')}
+src/components/features/CustomerHome.tsx:161:              onPress={() => router.push('/notifications')}
+src/components/features/CustomerHome.tsx:194:          onPress={() => setAgentOpen(true)}
+src/components/features/CustomerHome.tsx:238:            onPress={() => router.push('/bookings')}
+src/components/features/CustomerHome.tsx:252:            <Pressable onPress={() => router.push('/categories')}>
+src/components/features/CustomerHome.tsx:263:                  onPress={() => openCategory(cat.name)}
+src/components/features/CustomerHome.tsx:293:            <Pressable onPress={() => router.push('/providers')}>
+src/components/features/CustomerHome.tsx:308:              onPress={() => router.push(`/provider/${prov.id}`)}
+src/components/features/CustomerHome.tsx:327:            onPress={() => router.push('/safety')}
+src/components/features/LiveMap.tsx:51:          onPress={() => setRetryNonce((n) => n + 1)}
+src/components/features/MapSelector.tsx:47:            onPress={() => {
+src/components/features/ProviderHome.tsx:225:              onPress={toggleOnline}
+src/components/features/ProviderHome.tsx:379:                      onPress={() => declineBooking(b)}
+src/components/features/ProviderHome.tsx:384:                      onPress={() => acceptBooking(b)}
+src/components/features/ProviderHome.tsx:414:                      onPress={() => openChat(b.bookingId || b.id)}
+src/components/features/ProviderHome.tsx:419:                      onPress={() => openCompleteModal(b)}
+src/components/features/ProviderHome.tsx:446:                onPress={() => setCodCashReceived(!codCashReceived)}
+src/components/features/ProviderHome.tsx:462:                onPress={pickCompletionPhoto}
+src/components/features/ProviderHome.tsx:477:                  onPress={() => setCompletingBooking(null)}
+src/components/features/ProviderHome.tsx:482:                  onPress={confirmComplete}
+src/components/features/SiteAgentWidget.tsx:105:      onPress={() => setIsOpen((o) => !o)}
+src/components/features/SiteAgentWidget.tsx:135:            <Pressable className="absolute inset-0" onPress={() => setIsOpen(false)} />
+src/components/features/SiteAgentWidget.tsx:164:                  <Pressable onPress={clearChat} hitSlop={8}>
+src/components/features/SiteAgentWidget.tsx:167:                  <Pressable onPress={() => setIsOpen(false)} hitSlop={8}>
+src/components/features/SiteAgentWidget.tsx:236:                        onPress={() => send(s)}
+src/components/features/SiteAgentWidget.tsx:281:                  onPress={() => send()}
+src/components/layout/ErrorBoundary.tsx:91:            onPress={this.reset}
+src/components/ui/Button.tsx:9:  onPress?: () => void;
+src/components/ui/Button.tsx:53:  onPress,
+src/components/ui/Button.tsx:68:      onPress={onPress}
+src/components/ui/Chip.tsx:7:  onPress?: () => void;
+src/components/ui/Chip.tsx:16:  onPress,
+src/components/ui/Chip.tsx:24:      onPress={onPress}
+src/components/ui/EmptyState.tsx:44:        <Pressable onPress={onAction} className="w-full rounded-xl bg-primary px-6 py-3">
+src/components/ui/GoogleButton.tsx:6:  onPress: () => void;
+src/components/ui/GoogleButton.tsx:15:  onPress,
+src/components/ui/GoogleButton.tsx:25:      onPress={onPress}
+src/components/ui/Input.tsx:94:            onPress={onTogglePassword}
+src/components/ui/Input.tsx:106:            onPress={onTrailingPress}
+src/components/ui/ProviderCard.tsx:15:  onPress?: () => void;
+src/components/ui/ProviderCard.tsx:27:  onPress,
+src/components/ui/ProviderCard.tsx:34:      onPress={onPress}
+src/components/ui/SegmentedControl.tsx:41:            onPress={() => onChange(opt.value)}
+src/components/ui/Select.tsx:36:        onPress={() => setOpen(true)}
+src/components/ui/Select.tsx:46:          onPress={() => setOpen(false)}
+src/components/ui/Select.tsx:55:                    onPress={() => {
+src/components/ui/__tests__/primitives.test.tsx:15:    const onPress = jest.fn();
+src/components/ui/__tests__/primitives.test.tsx:18:      tree = renderer.create(<Button title="Book Service" onPress={onPress} />);
+src/components/ui/__tests__/primitives.test.tsx:24:      pressable.props.onPress();
+src/components/ui/__tests__/primitives.test.tsx:26:    expect(onPress).toHaveBeenCalledTimes(1);
+src/components/ui/__tests__/primitives.test.tsx:47:      toggle.props.onPress();
+src/components/ui/__tests__/primitives.test.tsx:72:      providerTab.props.onPress();
+src/components/ui/__tests__/primitives.test.tsx:78:    const onPress = jest.fn();
+src/components/ui/__tests__/primitives.test.tsx:82:        <GoogleButton onPress={onPress} label="Continue with Google" />
+src/components/ui/__tests__/primitives.test.tsx:89:      btn.props.onPress();
+src/components/ui/__tests__/primitives.test.tsx:91:    expect(onPress).toHaveBeenCalledTimes(1);
+src/components/ui/__tests__/primitives.test.tsx:104:    const onPress = jest.fn();
+src/components/ui/__tests__/primitives.test.tsx:107:      tree = renderer.create(<Chip label="Plumber" selected onPress={onPress} />);
+src/components/ui/__tests__/primitives.test.tsx:113:      chip.props.onPress();
+src/components/ui/__tests__/primitives.test.tsx:115:    expect(onPress).toHaveBeenCalledTimes(1);
+src/components/ui/__tests__/primitives.test.tsx:131:  test('ProviderCard renders details and fires onPress', () => {
+src/components/ui/__tests__/primitives.test.tsx:132:    const onPress = jest.fn();
+src/components/ui/__tests__/primitives.test.tsx:144:          onPress={onPress}
+src/components/ui/__tests__/primitives.test.tsx:152:      card.props.onPress();
+src/components/ui/__tests__/primitives.test.tsx:154:    expect(onPress).toHaveBeenCalledTimes(1);

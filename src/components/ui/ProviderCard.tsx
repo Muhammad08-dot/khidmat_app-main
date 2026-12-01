@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, Pressable, Image } from 'react-native';
 import { TierBadge } from './TierBadge';
 import { isRTL } from '@/src/i18n';
+import { usePreferences } from '@/src/context/PreferencesContext';
 
 export interface ProviderCardProps {
   id: string;
@@ -28,13 +29,18 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
   className = '',
 }) => {
   const rtl = isRTL();
+  const { isDark, scaled } = usePreferences();
 
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${name}, ${category}, ${rating} stars, PKR ${basePrice}`}
-      className={`w-full p-4 rounded-2xl bg-white border border-border mb-3 shadow-sm active:bg-gray-50 active:scale-[0.99] transition-all ${className}`}
+      style={{
+        backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+        borderColor: isDark ? '#2A3530' : '#E5E7EB',
+      }}
+      className={`w-full p-4 rounded-2xl border mb-3 shadow-sm active:opacity-85 ${className}`}
     >
       <View className={`flex-row items-center gap-3.5 ${rtl ? 'flex-row-reverse' : ''}`}>
         {photoUrl ? (
@@ -58,9 +64,8 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
           >
             <Text
               numberOfLines={1}
-              className={`text-base font-bold text-gray-900 ${
-                rtl ? 'text-right' : 'text-left'
-              }`}
+              style={{ fontSize: scaled(15), color: isDark ? '#F9FAFB' : '#111827' }}
+              className={`font-bold ${rtl ? 'text-right' : 'text-left'}`}
             >
               {name}
             </Text>
@@ -68,21 +73,21 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
           </View>
 
           <Text
-            className={`text-xs text-gray-500 mt-0.5 ${
-              rtl ? 'text-right' : 'text-left'
-            }`}
+            style={{ fontSize: scaled(12), color: isDark ? '#9CA3AF' : '#6B7280' }}
+            className={`mt-0.5 ${rtl ? 'text-right' : 'text-left'}`}
           >
             {category}
           </Text>
 
           <View
-            className={`flex-row items-center justify-between mt-2 pt-2 border-t border-gray-100 ${
+            style={{ borderTopColor: isDark ? '#2A3530' : '#F3F4F6' }}
+            className={`flex-row items-center justify-between mt-2 pt-2 border-t ${
               rtl ? 'flex-row-reverse' : ''
             }`}
           >
             <View className={`flex-row items-center gap-1.5 ${rtl ? 'flex-row-reverse' : ''}`}>
               <Text className="text-amber-500 font-bold text-xs">★</Text>
-              <Text className="text-xs font-bold text-gray-800">
+              <Text style={{ color: isDark ? '#E5E7EB' : '#1F2937' }} className="text-xs font-bold">
                 {rating.toFixed(1)}
               </Text>
               <Text className="text-[11px] text-gray-400">
@@ -90,7 +95,7 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
               </Text>
             </View>
 
-            <Text className="text-xs font-bold text-primary">
+            <Text className="text-xs font-bold text-emerald-600">
               PKR {basePrice}
             </Text>
           </View>
