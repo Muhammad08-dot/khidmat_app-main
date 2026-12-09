@@ -165,7 +165,7 @@ export const useNotifications = (userId: string | undefined) => {
     if (!userId) return;
     // Realtime bell: refresh the list whenever a notification row lands.
     const channel = supabase
-      .channel(`notifications_${userId}`)
+      .channel(`notifications_${userId}_${Math.random().toString(36).slice(2, 8)}`)
       .on(
         'postgres_changes',
         {

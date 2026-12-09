@@ -4,6 +4,7 @@ import { Tabs } from 'expo-router';
 import { Home, CalendarDays, MessageSquare, Bell, User, LucideIcon } from 'lucide-react-native';
 import type { ColorValue } from 'react-native';
 import { useAuth } from '@/src/context/AuthContext';
+import { usePreferences } from '@/src/context/PreferencesContext';
 import { useNotifications } from '@/src/hooks/useSupabase';
 import { t } from '@/src/i18n';
 
@@ -22,6 +23,7 @@ const tabIcon = (Icon: LucideIcon) => (props: TabIconProps) => {
 
 export default function TabLayout() {
   const { user } = useAuth();
+  const { isDark } = usePreferences();
   const { data: notifications } = useNotifications(user?.id);
   const unread = (notifications ?? []).filter((n: any) => !n.read).length;
 
@@ -29,15 +31,27 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: BRAND.primary,
-        tabBarInactiveTintColor: 'rgba(20,35,28,0.55)',
+        tabBarActiveTintColor: isDark ? '#34D399' : BRAND.primary,
+        tabBarInactiveTintColor: isDark ? 'rgba(229,231,235,0.55)' : 'rgba(20,35,28,0.5)',
         tabBarLabelStyle: { fontSize: 10, fontWeight: '700' },
         tabBarStyle: {
-          backgroundColor: '#FBFAF6',
-          borderTopColor: BRAND.border,
-          height: 62,
+          position: 'absolute',
+          bottom: 14,
+          left: 16,
+          right: 16,
+          backgroundColor: isDark ? '#1A221E' : '#FFFFFF',
+          borderTopWidth: 1,
+          borderWidth: 1,
+          borderColor: isDark ? '#2A3530' : 'rgba(20,35,28,0.08)',
+          borderRadius: 24,
+          height: 64,
           paddingBottom: 8,
           paddingTop: 6,
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 8 },
+          shadowOpacity: isDark ? 0.35 : 0.08,
+          shadowRadius: 16,
+          elevation: 8,
         },
         tabBarIconStyle: { marginTop: 2 },
       }}

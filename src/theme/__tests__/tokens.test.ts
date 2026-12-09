@@ -2,8 +2,8 @@ import { colors, typography, spacing, radius, shadows } from '../tokens';
 
 describe('Design Tokens (P2-1)', () => {
   test('primary color has sufficient contrast', () => {
-    expect(colors.primary).toBe('#1F5D3F');
-    expect(colors.background).toBe('#FAFAF8');
+    expect(colors.primary).toBe('#0F766E');
+    expect(colors.background).toBe('#F8FAFC');
     expect(colors.surface).toBe('#FFFFFF');
   });
 

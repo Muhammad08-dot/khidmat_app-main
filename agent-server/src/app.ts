@@ -44,10 +44,56 @@ export const healSchema = z.object({
 });
 
 export const geminiProxySchema = z.object({
-  model: z.string().min(1, 'Model is required'),
+  model: z.string().regex(/^[a-zA-Z0-9._-]+$/, 'Invalid model name'),
   contents: z.array(z.any()).min(1, 'Contents array is required'),
   generationConfig: z.any().optional(),
 });
+
+export const assistantSchema = z.object({
+  question: z.string().min(1, 'Question is required').max(500, 'Question too long'),
+  userName: z.string().max(80).optional(),
+});
+
+function getGeminiKeys(): string[] {
+  const pool = (process.env.GEMINI_API_KEYS || '')
+    .split(',')
+    .map((k) => k.trim())
+    .filter(Boolean);
+  const single = (process.env.GEMINI_API_KEY || '').trim();
+  if (single && !pool.includes(single)) pool.unshift(single);
+  return pool;
+}
+
+async function callGeminiWithFallback(
+  model: string,
+  payload: Record<string, unknown>
+): Promise<any> {
+  const keys = getGeminiKeys();
+  if (keys.length === 0) {
+    throw new Error('GEMINI_API_KEY not configured on server');
+  }
+  let lastErr: Error | null = null;
+  for (const apiKey of keys) {
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }
+      );
+      if (response.ok) {
+        return await response.json();
+      }
+      const errText = await response.text();
+      lastErr = new Error(`Gemini API returned ${response.status}: ${errText}`);
+    } catch (err: any) {
+      lastErr = err instanceof Error ? err : new Error(String(err));
+    }
+  }
+  throw lastErr || new Error('All Gemini API keys failed');
+}
 
 export const paymentInitSchema = z.object({
   bookingId: z.string().uuid('Booking ID must be a valid UUID'),
@@ -87,7 +133,9 @@ export function createApp(customConfig?: {
   });
   app.use(limiter);
 
-  const hasLLM = Boolean(process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY);
+  const hasLLM = Boolean(
+    process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEYS
+  );
 
   // Health check endpoints
   const healthHandler = (_req: Request, res: Response) => {
@@ -132,28 +180,48 @@ export function createApp(customConfig?: {
     validateRequest(geminiProxySchema),
     async (req: Request, res: Response, next: NextFunction) => {
       try {
-        const apiKey = process.env.GEMINI_API_KEY;
-        if (!apiKey) {
+        if (getGeminiKeys().length === 0) {
           res.status(500).json({ error: 'GEMINI_API_KEY not configured on server' });
           return;
         }
         const { model, contents, generationConfig } = req.body;
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents, generationConfig }),
-          }
-        );
-        if (!response.ok) {
-          const errText = await response.text();
-          throw new Error(`Gemini API returned ${response.status}: ${errText}`);
-        }
-        const data = await response.json();
+        const data = await callGeminiWithFallback(model, { contents, generationConfig });
         res.json(data);
       } catch (error) {
         next(error);
+      }
+    }
+  );
+
+  // Scoped Khidmat Support Assistant endpoint (supports Demo & Live modes with key rotation)
+  app.post(
+    '/api/assistant',
+    validateRequest(assistantSchema),
+    async (req: Request, res: Response) => {
+      try {
+        const { question, userName } = req.body as z.infer<typeof assistantSchema>;
+        if (getGeminiKeys().length === 0) {
+          res.status(503).json({ error: 'GEMINI_API_KEY not configured on server' });
+          return;
+        }
+        const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+        const prompt = `You are the Support Chatbot Agent for "Khidmat", an on-demand home services marketplace in Pakistan.
+User name: ${userName || 'Guest'}.
+Khidmat features: 21 local service categories (Electrician, Plumber, AC Technician, Mechanic, etc.), Cash on Delivery (COD), travel fee Rs 100 base + Rs 20/km, real-time chat, Bronze-Platinum tiers.
+Rules: Only answer questions about Khidmat. Reply concisely in the same language/script (English, Roman Urdu, or Urdu) as the user.
+User Question: "${question}"`;
+        const data = await callGeminiWithFallback(model, {
+          contents: [{ parts: [{ text: prompt }] }],
+        });
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (!text) {
+          res.status(502).json({ error: 'Empty response from Gemini' });
+          return;
+        }
+        res.json({ reply: text });
+      } catch (err: any) {
+        console.warn('[agent-server] /api/assistant fallback:', err?.message ?? err);
+        res.status(502).json({ error: 'Assistant temporarily unavailable' });
       }
     }
   );
