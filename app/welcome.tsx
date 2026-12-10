@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { View, Text, ScrollView, Pressable, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ShieldCheck, Zap, Sparkles, ArrowRight, Calendar } from 'lucide-react-native';
@@ -59,10 +59,13 @@ export default function WelcomeScreen() {
           {/* Brand Badge */}
           <View className="items-center mb-6">
             <View
-              style={{ backgroundColor: '#0F766E' }}
-              className="w-16 h-16 rounded-2xl items-center justify-center shadow-md mb-4"
+              className="w-16 h-16 overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-md mb-4"
             >
-              <ShieldCheck size={34} color="#FFFFFF" />
+              <Image
+                source={require('@/assets/logo.jpeg')}
+                style={{ width: '100%', height: '100%' }}
+                resizeMode="cover"
+              />
             </View>
             <View
               style={{

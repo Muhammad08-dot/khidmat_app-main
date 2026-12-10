@@ -163,10 +163,13 @@ export const CustomerHome: React.FC = () => {
           >
             <View className="flex-row items-center gap-2.5">
               <View
-                style={{ backgroundColor: '#0F766E' }}
-                className="w-9 h-9 rounded-xl items-center justify-center"
+                className="w-9 h-9 overflow-hidden rounded-xl border border-emerald-100 bg-white"
               >
-                <ShieldCheck size={19} color="#FFFFFF" />
+                <Image
+                  source={require('@/assets/logo.jpeg')}
+                  style={{ width: '100%', height: '100%' }}
+                  resizeMode="cover"
+                />
               </View>
               <View>
                 <Text

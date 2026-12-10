@@ -306,10 +306,13 @@ export default function AuthScreen() {
               </Pressable>
             )}
             <View
-              style={{ backgroundColor: '#0F766E' }}
-              className="mb-4 h-14 w-14 items-center justify-center rounded-2xl shadow-sm"
+              className="mb-4 h-14 w-14 overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm"
             >
-              <Home size={26} color="#FFFFFF" />
+              <Image
+                source={require('@/assets/logo.jpeg')}
+                style={{ width: '100%', height: '100%' }}
+                resizeMode="cover"
+              />
             </View>
             <Text
               className={`text-3xl font-bold tracking-tight text-gray-900 ${
